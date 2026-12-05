@@ -1,10 +1,4 @@
-"""Create leakage-safe train/val/test splits for all datasets.
 
-Reviews  : near-duplicate review groups (TF-IDF cosine >= 0.90) stay in one split.
-Sellers  : independent rows, stratified split.
-Products : comparable-product groups stay in one split.
-Ratio    : about 71% train / 14% val / 14% test, class ratio kept similar.
-"""
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +16,7 @@ NEAR_DUP_THRESHOLD = 0.90
 
 
 def split_three(y, groups, seed=SEED):
-    """~70/15/15, stratified by y, groups never shared across parts."""
+    
     n = len(y)
     idx_all = np.arange(n)
     sg = StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=seed)

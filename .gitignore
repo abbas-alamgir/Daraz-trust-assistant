@@ -1,9 +1,19 @@
+
+# environments and caches
 venv/
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.vscode/
+.env
+
+# data that teammates regenerate or download themselves (see README.md)
 data/raw/
 data/processed/
 ml/saved_models/
-.env
-.venv/
+
+# NOT ignored on purpose (small, needed by everyone):
+# data/synthetic/*.csv   (deterministic generators, seeds fixed)
+# docs/figures/*.png     (EDA charts for the report)
+# docs/run_logs/*.txt    (printed results of each pipeline step)

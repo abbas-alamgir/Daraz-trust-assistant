@@ -9,6 +9,12 @@ OUT = ROOT / "data" / "processed" / "public_reviews.csv"
 
 
 def load_public_reviews() -> pd.DataFrame:
+    if not RAW.exists():
+        raise SystemExit(
+            f"Dataset not found at {RAW}\n"
+            "Download 'Fake Reviews Dataset' (by mexwell) from Kaggle and save the CSV as "
+            "data/raw/fake_reviews_dataset.csv  (see README.md, Step 4)."
+        )
     df = pd.read_csv(RAW)
     print("Columns found:", list(df.columns))
 
@@ -16,7 +22,7 @@ def load_public_reviews() -> pd.DataFrame:
     label_col = next((c for c in df.columns if "label" in c.lower()), None)
     rating_col = next((c for c in df.columns if "rating" in c.lower()), None)
     if not (text_col and label_col):
-        raise SystemExit("Could not find text/label columns. Send me the column list.")
+        raise SystemExit("Could not find text/label columns. Check the CSV header.")
 
     out = pd.DataFrame(
         {

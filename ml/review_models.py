@@ -1,11 +1,4 @@
 """Piece 4, steps 2 and 5: classifier comparison, tuning, final test evaluation, Daraz transfer.
-
-Public Kaggle data, leakage-safe splits from make_splits.py:
-  1. fit every model on TRAIN, compare on VALIDATION
-  2. tune the linear models on VALIDATION (small grids)
-  3. evaluate ONCE on TEST, McNemar test vs the baseline
-  4. apply every model to the labeled Daraz reviews (transfer test)
-Linear models + Naive Bayes use the full TF-IDF; tree/boosting/MLP models use a 300-dim SVD of it.
 """
 import time
 import warnings

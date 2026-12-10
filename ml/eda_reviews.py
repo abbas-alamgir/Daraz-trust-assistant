@@ -14,10 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "docs" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
-src = ROOT / "data" / "processed" / "public_reviews.csv"
-if not src.exists():
-    raise SystemExit("Run  python ml/load_public_reviews.py  first.")
-df = pd.read_csv(src)
+df = pd.read_csv(ROOT / "data" / "processed" / "public_reviews.csv")
 df["n_chars"] = df["text"].str.len()
 df["n_words"] = df["text"].str.split().str.len()
 df["class"] = df["label"].map({0: "genuine (OR)", 1: "computer-generated (CG)"})
@@ -76,4 +73,4 @@ plt.tight_layout()
 plt.savefig(FIG / "reviews_top_words.png", dpi=150)
 plt.close()
 
-print(f"\nFigures saved to {FIG}")
+print(f"\nFigures saved to {FIG}") 

@@ -1,0 +1,6 @@
+approach,roc_auc,auc_ci95,pr_auc,precision,recall,f1
+Signals (TF-IDF similarity),0.765,0.67-0.86,0.599,0.418,0.575,0.484
+Signals (embedding similarity),0.749,0.66-0.83,0.55,0.36,0.45,0.4
+Embeddings only,0.701,0.60-0.80,0.39,0.4,0.6,0.48
+Embeddings + signals,0.765,0.67-0.86,0.606,0.46,0.575,0.511
+Embeddings + signals (emb. similarity),0.74,0.65-0.83,0.538,0.362,0.425,0.391

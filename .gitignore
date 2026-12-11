@@ -9,7 +9,7 @@ __pycache__/
 .env
 
 # data that teammates regenerate or download themselves (see README.md)
-data/raw/
+data/raw/fake_reviews_dataset.csv
 data/processed/
 ml/saved_models/
 
@@ -17,3 +17,5 @@ ml/saved_models/
 # data/synthetic/*.csv   (deterministic generators, seeds fixed)
 # docs/figures/*.png     (EDA charts for the report)
 # docs/run_logs/*.txt    (printed results of each pipeline step)
+
+.vscode/

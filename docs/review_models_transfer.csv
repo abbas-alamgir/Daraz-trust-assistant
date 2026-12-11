@@ -1,0 +1,8 @@
+model,public_test_f1,daraz_roc_auc
+Naive Bayes (tuned),0.9192,0.677
+Logistic Regression (tuned),0.9434,0.589
+Linear SVM (tuned),0.9456,0.585
+Random Forest,0.8798,0.612
+Gradient Boosting,0.912,0.585
+MLP (neural net),0.9209,0.585
+XGBoost,0.9068,0.582

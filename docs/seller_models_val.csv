@@ -1,0 +1,25 @@
+features,model,precision,recall,f1,roc_auc,pr_auc
+full (12),Majority class,0.0,0.0,0.0,0.5,0.121
+full (12),Naive Bayes,0.853,0.615,0.715,0.856,0.703
+full (12),k-NN (k=15),0.917,0.635,0.75,0.851,0.727
+full (12),Logistic Regression,0.843,0.673,0.749,0.888,0.772
+full (12),SVM (RBF),0.847,0.692,0.762,0.868,0.748
+full (12),Decision Tree,0.787,0.673,0.725,0.846,0.676
+full (12),Random Forest,0.947,0.683,0.793,0.891,0.786
+full (12),Gradient Boosting,0.911,0.692,0.787,0.892,0.783
+full (12),Hist Gradient Boosting,0.902,0.712,0.796,0.892,0.77
+full (12),MLP (neural net),0.97,0.625,0.76,0.86,0.763
+full (12),XGBoost,0.924,0.702,0.798,0.891,0.793
+full (12),Single-feature rule (price_deviation),0.81,0.49,0.611,0.828,0.638
+deployable (10),Majority class,0.0,0.0,0.0,0.5,0.121
+deployable (10),Naive Bayes,0.869,0.51,0.642,0.813,0.632
+deployable (10),k-NN (k=15),0.831,0.615,0.707,0.817,0.678
+deployable (10),Logistic Regression,0.824,0.587,0.685,0.817,0.679
+deployable (10),SVM (RBF),0.783,0.625,0.695,0.805,0.677
+deployable (10),Decision Tree,0.882,0.644,0.744,0.832,0.661
+deployable (10),Random Forest,0.943,0.635,0.759,0.823,0.722
+deployable (10),Gradient Boosting,0.957,0.644,0.77,0.833,0.72
+deployable (10),Hist Gradient Boosting,0.957,0.644,0.77,0.83,0.692
+deployable (10),MLP (neural net),0.939,0.596,0.729,0.805,0.694
+deployable (10),XGBoost,0.971,0.635,0.767,0.832,0.719
+deployable (10),Single-feature rule (pct_4star),0.583,0.471,0.521,0.772,0.499

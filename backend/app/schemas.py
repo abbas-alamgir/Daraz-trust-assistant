@@ -106,6 +106,7 @@ class SellerResult(BaseModel):
 
     # Signals explaining the assessment.
     signals: List[str] = Field(default_factory=list)
+    evidence: List[Evidence] = Field(default_factory=list)
 
     # Model confidence is separate from data completeness.
     confidence: Optional[float] = None

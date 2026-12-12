@@ -1,12 +1,18 @@
 
-from backend.app.schemas import SellerIn, SellerResult
-from backend.app.services.seller_predictor import predict_seller_risk
+from backend.app.schemas import Evidence, SellerIn, SellerResult
+from backend.app.services.seller_explainer import explain_seller, to_evidence_list
+from backend.app.services.seller_predictor import artifact, predict_seller_risk
+
+SYNTHETIC_NOTE = (
+    "The model was trained on synthetic seller data. Its score is a model suspiciousness score, "
+    "not a calibrated probability of fraud."
+)
 
 
 def seller_to_model_features(seller: SellerIn) -> dict:
     """
-    Convert API seller information into the 12 features
-    expected by the trained seller prediction model.
+    Convert API seller information into the 10 features
+    expected by the deployable seller model (10 features).
     """
 
     # Map the features that are directly available in the API request.
@@ -19,8 +25,6 @@ def seller_to_model_features(seller: SellerIn) -> dict:
 
         # These require additional historical or comparison data.
         # We must not invent values for them.
-        "price_deviation": None,
-        "rating_velocity": None,
     }
 
     # Obtain the seller's rating distribution.
@@ -72,6 +76,11 @@ def analyze_seller(seller: SellerIn) -> SellerResult:
     prediction = predict_seller_risk(seller_features)
 
     # Step 3: Convert the predictor output into our API schema.
+    evidence = []
+    if prediction["available"]:
+        expl = explain_seller(artifact, seller_features)
+        evidence = [Evidence(**e) for e in to_evidence_list(expl)]
+
     result = SellerResult(
         module="seller",
         available=prediction["available"],
@@ -82,7 +91,8 @@ def analyze_seller(seller: SellerIn) -> SellerResult:
         decision_threshold=prediction.get("decision_threshold"),
 
         # Detailed evidence generation will be added later.
-        signals=[],
+        signals=[e.description for e in evidence],
+        evidence=evidence,
 
         # We do not claim a calibrated confidence value.
         confidence=None,
@@ -92,7 +102,7 @@ def analyze_seller(seller: SellerIn) -> SellerResult:
         available_features=prediction["available_features"],
         total_features=prediction["total_features"],
         missing_features=prediction["missing_features"],
-        limitations=prediction["limitations"],
+        limitations=prediction["limitations"] + [SYNTHETIC_NOTE],
     )
 
     return result

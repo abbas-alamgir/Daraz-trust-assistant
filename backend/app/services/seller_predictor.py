@@ -11,7 +11,7 @@ import pandas as pd
 # parents[1] takes us back to backend/app/.
 APP_DIR = Path(__file__).resolve().parents[1]
 
-MODEL_PATH = APP_DIR / "models" / "seller_model.joblib"
+MODEL_PATH = APP_DIR / "models" / "seller_model_deployable.joblib"
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(
@@ -24,6 +24,11 @@ artifact = joblib.load(MODEL_PATH)
 MODEL = artifact["model"]
 FEATURE_NAMES = artifact["feature_names"]
 THRESHOLD = artifact["threshold"]
+
+# Below this share of available features no assessment is produced. Chosen from the
+# robustness experiment (ml/seller_models.py, section 7): ranking quality stays useful down to about
+# 40% of values present and degrades quickly below that.
+MIN_COMPLETENESS = 0.4
 
 
 # ---------- 2. Prediction function ----------
@@ -106,9 +111,10 @@ def predict_seller_risk(seller_features: dict) -> dict:
 
     # ---------- 5. Handle no available information ----------
 
-    if available_features == 0:
+    if available_features == 0 or data_completeness < MIN_COMPLETENESS:
         limitations.append(
-            "No seller model features were available. "
+            "Too few seller features were available (at least "
+            f"{int(MIN_COMPLETENESS * 100)}% are needed). "
             "A meaningful model prediction cannot be produced."
         )
 
@@ -118,9 +124,11 @@ def predict_seller_risk(seller_features: dict) -> dict:
             "risk_score": None,
             "score_type": "model_suspiciousness_score",
             "assessment_basis": "model_score",
-            "data_quality_status": "no_features",
-            "data_completeness": 0.0,
-            "available_features": 0,
+            "data_quality_status": (
+                "no_features" if available_features == 0 else "insufficient_features"
+            ),
+            "data_completeness": round(data_completeness, 4),
+            "available_features": available_features,
             "total_features": total_features,
             "missing_features": missing_features,
             "limitations": limitations,

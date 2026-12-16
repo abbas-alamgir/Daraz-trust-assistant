@@ -1,18 +1,25 @@
-# Daraz Trust Assistant - packages needed up to Piece 3 (data, EDA, splits, backend skeleton)
-# Use Python 3.12 (not 3.13+): later packages (torch, shap, numba) lag behind new Python releases.
+# Daraz Trust Assistant - packages for Pieces 1-9 (Python 3.12 required, not 3.13+:
+# torch, shap and numba lag behind new Python releases).
 fastapi
 uvicorn[standard]
 pydantic
 pandas
 numpy
 scipy
-scikit-learn
+scikit-learn>=1.5,<1.14   # 1.10 warns that LogisticRegression's C is deprecated (removed in 1.14)
 joblib
 matplotlib
 seaborn
+pillow
 jupyter
 ipykernel
 pytest
 httpx
-# Added in later pieces (do not install yet):
-# xgboost lightgbm shap lime sentence-transformers imbalanced-learn networkx optuna
+# Models and explanations (Pieces 4-9)
+xgboost
+imbalanced-learn
+networkx
+shap
+lime
+# Sentence embeddings (only for ml/review_embeddings.py; pulls in PyTorch, about 2 GB):
+#   python -m pip install -r requirements-embeddings.txt

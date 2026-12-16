@@ -1,0 +1,7 @@
+,involved 0.3,involved 0.6,involved 0.9
+Seller only,0.562,0.605,0.671
+Reviews only,0.584,0.646,0.728
+Max concern,0.837,0.917,0.98
+Noisy-OR,0.799,0.886,0.962
+Weighted mean,0.813,0.911,0.982
+Trust engine (mean + escalation),0.814,0.911,0.982

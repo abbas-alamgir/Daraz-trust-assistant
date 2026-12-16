@@ -1,0 +1,7 @@
+method,min_shared,tau,precision,recall,f1,pr_auc,ring_recall,community_purity
+Degree (products per reviewer),,4.0,0.364,0.736,0.475,0.397,,
+Co-review neighbours (no community detection),3.0,3.0,0.526,0.563,0.528,0.484,,
+Connected components (IDF),4.0,0.05,0.628,0.438,0.486,0.425,0.36,0.577
+Louvain (IDF),3.0,0.3,0.716,0.662,0.662,0.648,0.591,0.698
+"Louvain (no IDF, shared count)",3.0,1.0,0.648,0.644,0.62,0.618,0.571,0.624
+Label propagation (IDF),3.0,0.5,0.761,0.57,0.612,0.634,0.515,0.765

@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-import joblib
+from backend.app.services.model_loading import load_artifact
 import pandas as pd
 
 
@@ -19,7 +19,7 @@ if not MODEL_PATH.exists():
     )
 
 # Only load model files created and trusted by our own project.
-artifact = joblib.load(MODEL_PATH)
+artifact = load_artifact(MODEL_PATH)
 
 MODEL = artifact["model"]
 FEATURE_NAMES = artifact["feature_names"]

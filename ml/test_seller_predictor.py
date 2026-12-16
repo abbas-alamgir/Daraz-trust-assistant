@@ -1,6 +1,11 @@
 
 from pathlib import Path
 import sys
+for _stream in (sys.stdout, sys.stderr):  # Windows consoles use cp1252: never crash on emoji in printed review text
+    try:
+        _stream.reconfigure(errors="replace")
+    except Exception:
+        pass
 
 import pandas as pd
 

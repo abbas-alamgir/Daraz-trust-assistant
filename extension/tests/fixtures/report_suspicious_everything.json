@@ -1,0 +1,446 @@
+{
+ "analysis_id": "329c72e2-e24e-4003-82e6-2b878bf6acb5",
+ "overall_risk_score": 0.9022,
+ "assessment": "Very high risk",
+ "information_completeness": 0.875,
+ "seller": {
+  "module": "seller_analysis",
+  "available": true,
+  "risk_level": "elevated_concern",
+  "risk_score": 0.6476,
+  "score_type": "model_suspiciousness_score",
+  "assessment_basis": "model_score",
+  "decision_threshold": 0.47992883567577715,
+  "signals": [
+   "[model-derived] Share of 5-star ratings = 0.95 raised the model's suspiciousness score by 0.24 compared with a typical seller value.",
+   "[model-derived] Overall seller rating = 5 raised the model's suspiciousness score by 0.20 compared with a typical seller value.",
+   "[model-derived] Review count = 60 lowered the model's suspiciousness score by 0.12 compared with a typical seller value.",
+   "[observed] Overall seller rating (5) is above the 95th percentile of reference sellers (4.828). Unusual, not proof of fraud.",
+   "[observed] Positive rating share (%) (99) is above the 95th percentile of reference sellers (98.33). Unusual, not proof of fraud.",
+   "[observed] Share of 1-star ratings (0) is below the 5th percentile of reference sellers (0.0004). Unusual, not proof of fraud.",
+   "[observed] Share of 2-star ratings (0) is below the 5th percentile of reference sellers (0.0001). Unusual, not proof of fraud.",
+   "[observed] Share of 5-star ratings (0.95) is above the 95th percentile of reference sellers (0.9014). Unusual, not proof of fraud.",
+   "[observed] Account age (days) (25) is below the 5th percentile of reference sellers (33). Unusual, not proof of fraud."
+  ],
+  "evidence": [
+   {
+    "module": "seller_analysis",
+    "signal_name": "pct_5star",
+    "description": "[model-derived] Share of 5-star ratings = 0.95 raised the model's suspiciousness score by 0.24 compared with a typical seller value.",
+    "severity": "high"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "rating",
+    "description": "[model-derived] Overall seller rating = 5 raised the model's suspiciousness score by 0.20 compared with a typical seller value.",
+    "severity": "high"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "review_count",
+    "description": "[model-derived] Review count = 60 lowered the model's suspiciousness score by 0.12 compared with a typical seller value.",
+    "severity": "low"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "rating",
+    "description": "[observed] Overall seller rating (5) is above the 95th percentile of reference sellers (4.828). Unusual, not proof of fraud.",
+    "severity": "low"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "positive_rating_pct",
+    "description": "[observed] Positive rating share (%) (99) is above the 95th percentile of reference sellers (98.33). Unusual, not proof of fraud.",
+    "severity": "low"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "pct_1star",
+    "description": "[observed] Share of 1-star ratings (0) is below the 5th percentile of reference sellers (0.0004). Unusual, not proof of fraud.",
+    "severity": "low"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "pct_2star",
+    "description": "[observed] Share of 2-star ratings (0) is below the 5th percentile of reference sellers (0.0001). Unusual, not proof of fraud.",
+    "severity": "low"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "pct_5star",
+    "description": "[observed] Share of 5-star ratings (0.95) is above the 95th percentile of reference sellers (0.9014). Unusual, not proof of fraud.",
+    "severity": "low"
+   },
+   {
+    "module": "seller_analysis",
+    "signal_name": "account_age_days",
+    "description": "[observed] Account age (days) (25) is below the 5th percentile of reference sellers (33). Unusual, not proof of fraud.",
+    "severity": "low"
+   }
+  ],
+  "confidence": null,
+  "data_quality_status": "complete",
+  "data_completeness": 1.0,
+  "available_features": 10,
+  "total_features": 10,
+  "missing_features": [],
+  "limitations": [
+   "The model was trained on synthetic seller data. Its score is a model suspiciousness score, not a calibrated probability of fraud."
+  ]
+ },
+ "reviews": {
+  "module": "review_analysis",
+  "available": true,
+  "total_reviews_analyzed": 15,
+  "potentially_suspicious": 15,
+  "suspicious_percentage": 100.0,
+  "risk_score": 1.0,
+  "signals": [
+   "11 of 15 reviews: wording is nearly identical to another review of this product.",
+   "15 of 15 reviews: posted on the same day as at least 30% of the other reviews.",
+   "3 of 15 reviews: three words or fewer (generic).",
+   "[model-derived] Flagged reviews stand out mainly on: many other reviews posted on the same day; near-identical wording to another review of this product."
+  ],
+  "suspicious_review_indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "review_scores": [
+   0.9998,
+   0.9998,
+   0.9998,
+   0.9998,
+   0.9998,
+   0.9998,
+   0.9998,
+   0.9998,
+   1.0,
+   1.0,
+   1.0,
+   0.9999,
+   0.9999,
+   1.0,
+   0.9999
+  ],
+  "evidence": [
+   {
+    "module": "review_analysis",
+    "signal_name": "near_duplicate_wording",
+    "description": "11 of 15 reviews: wording is nearly identical to another review of this product.",
+    "severity": "high"
+   },
+   {
+    "module": "review_analysis",
+    "signal_name": "same_day_burst",
+    "description": "15 of 15 reviews: posted on the same day as at least 30% of the other reviews.",
+    "severity": "high"
+   },
+   {
+    "module": "review_analysis",
+    "signal_name": "very_short_generic",
+    "description": "3 of 15 reviews: three words or fewer (generic).",
+    "severity": "medium"
+   }
+  ],
+  "limitations": [
+   "Trained on 200 hand-labeled Daraz reviews (40 suspicious) from a few dozen products; leave-one-product-out ROC-AUC 0.74 (95% CI 0.64-0.84).",
+   "On 5-star reviews only (where every suspicious review in our sample sits) the ROC-AUC is 0.784; a rule using only review length scores 0.784, so the model is not yet clearly better than 'short reviews look suspicious'.",
+   "Labels follow written rules, not confirmed fraud, so scores mean 'looks suspicious', never 'is fake'.",
+   "Sentiment lexicon is small; Urdu-script reviews are barely covered. Expect false alarms on short genuine reviews."
+  ],
+  "confidence": null
+ },
+ "product": {
+  "module": "product_analysis",
+  "available": true,
+  "risk_level": "elevated_concern",
+  "risk_score": 0.9994,
+  "score_type": "anomaly_percentile",
+  "assessment_basis": "model_score",
+  "decision_threshold": 0.9163,
+  "signals": [
+   "[model-derived] On its own, the price versus comparable listings would make this listing look more unusual than 94% of reference listings.",
+   "[model-derived] On its own, the description (length, repeated wording) would make this listing look more unusual than 86% of reference listings.",
+   "[model-derived] On its own, the claimed discount would make this listing look more unusual than 77% of reference listings.",
+   "[observed] The price is 73% below the median of 8 comparable listings. Unusual, not proof of fraud.",
+   "[observed] The listing claims a 83% discount, larger than for 95% of reference listings. Unusual, not proof of fraud.",
+   "[observed] Only 2 specification lines (reference listings have about 8). Unusual, not proof of fraud.",
+   "[observed] 97% of the description's word triples are repeats (copy-pasted or padded text). Unusual, not proof of fraud.",
+   "[observed] Only 1 image(s). Unusual, not proof of fraud."
+  ],
+  "evidence": [
+   {
+    "module": "product_analysis",
+    "signal_name": "price_versus_comparable_listings",
+    "description": "[model-derived] On its own, the price versus comparable listings would make this listing look more unusual than 94% of reference listings.",
+    "severity": "high"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "description_(length,_repeated_wording)",
+    "description": "[model-derived] On its own, the description (length, repeated wording) would make this listing look more unusual than 86% of reference listings.",
+    "severity": "medium"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "claimed_discount",
+    "description": "[model-derived] On its own, the claimed discount would make this listing look more unusual than 77% of reference listings.",
+    "severity": "medium"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "log_rel_price",
+    "description": "[observed] The price is 73% below the median of 8 comparable listings. Unusual, not proof of fraud.",
+    "severity": "medium"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "discount_pct",
+    "description": "[observed] The listing claims a 83% discount, larger than for 95% of reference listings. Unusual, not proof of fraud.",
+    "severity": "medium"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "spec_count",
+    "description": "[observed] Only 2 specification lines (reference listings have about 8). Unusual, not proof of fraud.",
+    "severity": "medium"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "repeat_ratio",
+    "description": "[observed] 97% of the description's word triples are repeats (copy-pasted or padded text). Unusual, not proof of fraud.",
+    "severity": "medium"
+   },
+   {
+    "module": "product_analysis",
+    "signal_name": "n_images",
+    "description": "[observed] Only 1 image(s). Unusual, not proof of fraud.",
+    "severity": "medium"
+   }
+  ],
+  "data_quality_status": "complete",
+  "data_completeness": 1.0,
+  "available_features": 7,
+  "total_features": 7,
+  "missing_features": [],
+  "limitations": [
+   "The model was fitted on synthetic listings. The score says how unusual a listing looks, not that it is fraud, and says nothing proven about real Daraz listings.",
+   "The score is an anomaly percentile (share of reference listings that look more normal), not a probability.",
+   "Genuine unusual listings (new brands, clearance sales, niche products) can also look anomalous.",
+   "Repeated-wording share is computed from the description text with our own definition, not validated on real pages."
+  ]
+ },
+ "graph": {
+  "module": "graph_analysis",
+  "available": true,
+  "ring_check_possible": true,
+  "risk_score": 1.0,
+  "n_reviews": 55,
+  "n_reviewers": 8,
+  "n_products": 6,
+  "multi_product_reviewers": 8,
+  "flagged_communities": [
+   {
+    "size": 8,
+    "coordination_score": 2.731,
+    "members": [
+     "1c392cfd1e3770d3504e0888",
+     "3ce301dd3069248a8dd0e23d",
+     "683c14e7a512bcffe8ac0329",
+     "6c60a3347190b3b983b23204",
+     "789955a928fdd39e70b0bdec",
+     "dbc1347e9bf93a4dadae6c32",
+     "e23442cfc0db9d60581039a3",
+     "e9d53ce4006c424edf6750b7"
+    ],
+    "shared_products": [
+     "https://demo.test/ring_product_1",
+     "https://demo.test/ring_product_2",
+     "https://demo.test/ring_product_3",
+     "https://demo.test/p/suspicious",
+     "https://demo.test/ring_product_0",
+     "https://demo.test/ring_product_4"
+    ]
+   }
+  ],
+  "repeat_reviewers": [
+   {
+    "reviewer_id": "e9d53ce4006c424edf6750b7",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   },
+   {
+    "reviewer_id": "789955a928fdd39e70b0bdec",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   },
+   {
+    "reviewer_id": "6c60a3347190b3b983b23204",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   },
+   {
+    "reviewer_id": "dbc1347e9bf93a4dadae6c32",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   },
+   {
+    "reviewer_id": "e23442cfc0db9d60581039a3",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   },
+   {
+    "reviewer_id": "1c392cfd1e3770d3504e0888",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   },
+   {
+    "reviewer_id": "683c14e7a512bcffe8ac0329",
+    "product_id": "https://demo.test/p/suspicious",
+    "reviews": 2
+   }
+  ],
+  "evidence": [
+   {
+    "module": "graph_analysis",
+    "signal_name": "repeat_reviews",
+    "description": "[observed] 7 account(s) posted several reviews on the same product. On our labeled Daraz sample this was not linked to suspicious reviews, so it is context only.",
+    "severity": "low"
+   },
+   {
+    "module": "graph_analysis",
+    "signal_name": "coordinated_group",
+    "description": "[observed] 8 accounts reviewed 6 of the same products together (coordination score 2.73, threshold 0.3). A lead for human review, not proof.",
+    "severity": "high"
+   }
+  ],
+  "limitations": [
+   "Tuned only on a synthetic benchmark (F1 about 0.66 on test graphs); real Daraz data had almost no multi-product reviewers.",
+   "Works on coordinated groups that reviewed several of the same products; weakly coordinated or small rings are often missed, and about 1 in 6 genuine 'power users' (accounts that review many products) were wrongly flagged in the benchmark.",
+   "A reviewer id derived from a masked display name is not unique: different people can share it, which creates false links.",
+   "Popular products are skipped or down-weighted on purpose; a flagged group is a lead for a human, not proof of fraud."
+  ]
+ },
+ "module_contributions": [
+  {
+   "module": "seller",
+   "available": true,
+   "concern": 0.6612,
+   "reliability": 1.0,
+   "weight": 0.2857,
+   "contribution": 0.1889,
+   "note": null
+  },
+  {
+   "module": "reviews",
+   "available": true,
+   "concern": 1.0,
+   "reliability": 0.5,
+   "weight": 0.1429,
+   "contribution": 0.1429,
+   "note": null
+  },
+  {
+   "module": "product",
+   "available": true,
+   "concern": 0.9964,
+   "reliability": 1.0,
+   "weight": 0.2857,
+   "contribution": 0.2847,
+   "note": null
+  },
+  {
+   "module": "graph",
+   "available": true,
+   "concern": 1.0,
+   "reliability": 1.0,
+   "weight": 0.2857,
+   "contribution": 0.2857,
+   "note": null
+  }
+ ],
+ "summary": "Overall assessment: Very high risk. The largest contribution comes from the reviewer-network analysis (concern 1.00 on a 0-1 scale where 0.5 is that module's alert level). Strong alarm from the review analysis, reviewer-network analysis, listing analysis, so the level is at least Moderate whatever the other modules say. This describes unusual patterns, not proof of fraud.",
+ "escalation": "Review analysis, Reviewer-network analysis, Listing analysis",
+ "evidence": [
+  {
+   "module": "trust_engine",
+   "signal_name": "strong_alarm",
+   "description": "[engine] Strong alarm (concern at least 0.8) from: review analysis, reviewer-network analysis, listing analysis. The overall level is at least Moderate.",
+   "severity": "high"
+  },
+  {
+   "module": "graph_analysis",
+   "signal_name": "coordinated_group",
+   "description": "[observed] 8 accounts reviewed 6 of the same products together (coordination score 2.73, threshold 0.3). A lead for human review, not proof.",
+   "severity": "high"
+  },
+  {
+   "module": "product_analysis",
+   "signal_name": "price_versus_comparable_listings",
+   "description": "[model-derived] On its own, the price versus comparable listings would make this listing look more unusual than 94% of reference listings.",
+   "severity": "high"
+  },
+  {
+   "module": "seller_analysis",
+   "signal_name": "pct_5star",
+   "description": "[model-derived] Share of 5-star ratings = 0.95 raised the model's suspiciousness score by 0.24 compared with a typical seller value.",
+   "severity": "high"
+  },
+  {
+   "module": "seller_analysis",
+   "signal_name": "rating",
+   "description": "[model-derived] Overall seller rating = 5 raised the model's suspiciousness score by 0.20 compared with a typical seller value.",
+   "severity": "high"
+  },
+  {
+   "module": "review_analysis",
+   "signal_name": "near_duplicate_wording",
+   "description": "11 of 15 reviews: wording is nearly identical to another review of this product.",
+   "severity": "high"
+  },
+  {
+   "module": "review_analysis",
+   "signal_name": "same_day_burst",
+   "description": "15 of 15 reviews: posted on the same day as at least 30% of the other reviews.",
+   "severity": "high"
+  },
+  {
+   "module": "product_analysis",
+   "signal_name": "description_(length,_repeated_wording)",
+   "description": "[model-derived] On its own, the description (length, repeated wording) would make this listing look more unusual than 86% of reference listings.",
+   "severity": "medium"
+  },
+  {
+   "module": "product_analysis",
+   "signal_name": "claimed_discount",
+   "description": "[model-derived] On its own, the claimed discount would make this listing look more unusual than 77% of reference listings.",
+   "severity": "medium"
+  },
+  {
+   "module": "product_analysis",
+   "signal_name": "log_rel_price",
+   "description": "[observed] The price is 73% below the median of 8 comparable listings. Unusual, not proof of fraud.",
+   "severity": "medium"
+  }
+ ],
+ "limitations": [
+  "Module scores come from models validated on synthetic data (seller, listing, reviewer network) or on a small hand-labeled sample (reviews). No end-to-end validation against confirmed real fraud cases exists.",
+  "Module weights are equal by assumption (nothing in our data supports preferring one), scaled by how much data each module had. A sensitivity study of this choice is in docs/notes_trust_engine.md.",
+  "The assessment describes unusual patterns, not proof of fraud or of bad intent."
+ ],
+ "model_version": "trust-engine-1.0 | seller 2.0-deployable | reviews 1.0-daraz-signals | product 1.0-synthetic | graph louvain",
+ "analyzed_at": "2026-12-15T04:11:53.070513Z"
+}

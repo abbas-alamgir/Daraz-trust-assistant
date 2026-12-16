@@ -1,0 +1,3 @@
+kind,flagged,SHAP top group is a true cause,API 'group alone' top group is a true cause,both name the same top group
+fake_low_price,33,1.0,1.0,0.939
+misleading_description,11,1.0,1.0,1.0

@@ -1,0 +1,8 @@
+body { width: 320px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: #1f2937; }
+h1 { font-size: 15px; margin: 0 0 8px; }
+.line { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; flex: none; }
+.dot.ok { background: #15803d; } .dot.bad { background: #b91c1c; }
+ol { padding-left: 18px; margin: 6px 0; } code { background: #f3f4f6; padding: 1px 4px; border-radius: 3px; }
+.muted { color: #6b7280; font-size: 12px; }
+.buttons { display: flex; gap: 8px; margin-top: 10px; } button { flex: 1; padding: 7px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }

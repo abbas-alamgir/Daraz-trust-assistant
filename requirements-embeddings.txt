@@ -1,0 +1,2 @@
+# Optional, large download (PyTorch). Only needed for ml/review_embeddings.py.
+sentence-transformers

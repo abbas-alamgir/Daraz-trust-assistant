@@ -1,0 +1,41 @@
+view,labels,method,auc_5star_mean,auc_5star_sd,auc_all_mean
+S,15,sup,0.666,0.045,0.628
+S,15,sup+weak,0.809,0.027,0.729
+S,15,self-training,0.672,0.031,0.628
+S,15,label spreading,0.503,0.063,0.499
+S,30,sup,0.648,0.047,0.625
+S,30,sup+weak,0.804,0.047,0.73
+S,30,self-training,0.655,0.032,0.623
+S,30,label spreading,0.56,0.085,0.566
+S,60,sup,0.69,0.058,0.662
+S,60,sup+weak,0.819,0.025,0.757
+S,60,self-training,0.695,0.067,0.665
+S,60,label spreading,0.527,0.081,0.537
+S,120,sup,0.761,0.036,0.733
+S,120,sup+weak,0.828,0.016,0.775
+S,120,self-training,0.772,0.037,0.745
+S,120,label spreading,0.548,0.03,0.554
+S,190,sup,0.784,0.0,0.741
+S,190,sup+weak,0.813,0.0,0.759
+S,190,self-training,0.793,0.0,0.751
+S,190,label spreading,0.548,0.0,0.551
+T,15,sup,0.601,0.093,0.591
+T,15,sup+weak,0.739,0.018,0.726
+T,15,self-training,0.601,0.093,0.591
+T,15,label spreading,0.636,0.023,0.629
+T,30,sup,0.581,0.033,0.577
+T,30,sup+weak,0.727,0.021,0.714
+T,30,self-training,0.581,0.033,0.577
+T,30,label spreading,0.663,0.026,0.628
+T,60,sup,0.674,0.026,0.649
+T,60,sup+weak,0.741,0.02,0.724
+T,60,self-training,0.674,0.026,0.649
+T,60,label spreading,0.728,0.007,0.68
+T,120,sup,0.773,0.022,0.745
+T,120,sup+weak,0.78,0.016,0.758
+T,120,self-training,0.773,0.022,0.745
+T,120,label spreading,0.736,0.018,0.705
+T,190,sup,0.806,0.0,0.769
+T,190,sup+weak,0.796,0.0,0.766
+T,190,self-training,0.806,0.0,0.769
+T,190,label spreading,0.755,0.0,0.71

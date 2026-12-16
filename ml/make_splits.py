@@ -39,10 +39,29 @@ def report(name, df, label_col="label"):
     print(t.reindex(["train", "val", "test"]).round(3))
 
 
+PROC.mkdir(parents=True, exist_ok=True)
+
+# ---------- Sellers: independent rows ----------
+sellers = pd.read_csv(SYN / "sellers_synthetic.csv")
+sellers["split"] = split_three(sellers["label"].values, np.arange(len(sellers)))
+sellers.to_csv(PROC / "sellers_split.csv", index=False)
+report("Sellers", sellers)
+
+# ---------- Products: keep comparable groups together ----------
+products = pd.read_csv(SYN / "products_synthetic.csv")
+gcodes = products["group_id"].astype("category").cat.codes.values
+products["split"] = split_three(products["label"].values, gcodes)
+products.to_csv(PROC / "products_split.csv", index=False)
+report("Products", products)
+
+print(f"\nSaved seller and product split files to {PROC}")
+
 # ---------- Reviews: near-duplicate groups ----------
 src = PROC / "public_reviews.csv"
 if not src.exists():
-    raise SystemExit("Run  python ml/load_public_reviews.py  first.")
+    print("\nSKIPPED reviews split: data/processed/public_reviews.csv not found "
+          "(download the Kaggle file, then run ml/load_public_reviews.py and re-run this script).")
+    raise SystemExit(0)
 reviews = pd.read_csv(src).reset_index(drop=True)
 print("Finding near-duplicate review groups (takes a few minutes)...")
 
@@ -83,17 +102,4 @@ reviews["split"] = split_three(reviews["label"].values, reviews["near_dup_group"
 reviews.to_csv(PROC / "reviews_split.csv", index=False)
 report("Reviews", reviews)
 
-# ---------- Sellers: independent rows ----------
-sellers = pd.read_csv(SYN / "sellers_synthetic.csv")
-sellers["split"] = split_three(sellers["label"].values, np.arange(len(sellers)))
-sellers.to_csv(PROC / "sellers_split.csv", index=False)
-report("Sellers", sellers)
-
-# ---------- Products: keep comparable groups together ----------
-products = pd.read_csv(SYN / "products_synthetic.csv")
-gcodes = products["group_id"].astype("category").cat.codes.values
-products["split"] = split_three(products["label"].values, gcodes)
-products.to_csv(PROC / "products_split.csv", index=False)
-report("Products", products)
-
-print(f"\nSaved split files to {PROC}")
+print(f"\nSaved review split file to {PROC}")

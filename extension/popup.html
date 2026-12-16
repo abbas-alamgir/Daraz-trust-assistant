@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Daraz Trust Assistant</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <h1>Daraz Trust Assistant</h1>
+  <p id="server" class="line"><span id="dot" class="dot"></span><span id="serverText">Checking the local server…</span></p>
+  <ol>
+    <li>Start the server: <code>.\scripts\run_backend.ps1</code></li>
+    <li>Open a Daraz product page.</li>
+    <li>Click the blue <b>Trust check</b> button on the page, then <b>Analyze</b>.</li>
+  </ol>
+  <p class="muted">Nothing is sent anywhere until you click Analyze, and only to your own computer.</p>
+  <div class="buttons"><button id="recheck" type="button">Check server again</button><button id="options" type="button">Options</button></div>
+  <script src="popup.js"></script>
+</body></html>

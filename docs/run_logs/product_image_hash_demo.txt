@@ -1,0 +1,24 @@
+﻿Hamming distance (0-64): same photo median 0, 95th pct 7; different EASY photos median 32, 5th pct 24; different HARD (white background) photos median 23, 5th pct 14
+ROC-AUC of 'small distance = same photo': easy negatives 1.000, hard negatives 0.999
+  The easy result is a property of my generated images (different images look nothing alike). With plain catalogue backgrounds, different products look alike to the hash: read the HARD column.
+
+Threshold table (flag as near-duplicate when distance <= max_distance):
+              recall_same_photo  false_match_easy  false_match_hard
+max_distance                                                       
+4                         0.880               0.0             0.001
+6                         0.935               0.0             0.003
+8                         0.975               0.0             0.010
+10                        0.989               0.0             0.014
+12                        0.996               0.0             0.029
+16                        0.999               0.0             0.091
+
+By kind of edit (distance of an edited copy to its original):
+            median   p95  recall_at_10
+kind                                  
+brightness     0.0   3.0          1.00
+crop           5.0  11.0          0.94
+jpeg           0.0   2.0          1.00
+resize         0.0   1.0          1.00
+watermark      0.0   1.2          1.00
+
+Saved docs/product_image_hash_results.csv and docs/figures/product_image_hash.png

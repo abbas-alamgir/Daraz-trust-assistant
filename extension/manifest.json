@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Daraz Trust Assistant",
+  "version": "0.1.0",
+  "description": "Shows how unusual a Daraz product, its seller and its reviews look. Runs against your own local server; nothing is sent until you click.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://*.daraz.pk/*"],
+      "js": ["src/config.js", "src/parse.js", "src/extract.js", "src/request.js", "src/panel.js", "src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Daraz Trust Assistant",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "options_page": "options.html",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

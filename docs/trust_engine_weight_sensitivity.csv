@@ -1,0 +1,2 @@
+engine_auc_equal_weights,auc_min,auc_p5,auc_median,auc_p95,auc_max,level_change_share,level_change_more_than_one
+0.909,0.8749,0.8924,0.9041,0.9087,0.9095,0.0845,0.0

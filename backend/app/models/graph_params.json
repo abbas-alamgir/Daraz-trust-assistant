@@ -1,0 +1,10 @@
+{
+  "method": "louvain",
+  "idf": true,
+  "min_shared": 3,
+  "min_community": 3,
+  "tau": 0.3,
+  "seed": 42,
+  "selected_on": "synthetic validation graphs, 300 products (F1)",
+  "test_f1_synthetic": 0.662
+}

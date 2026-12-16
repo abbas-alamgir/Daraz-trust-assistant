@@ -1,0 +1,26 @@
+﻿Labeled reviews: 200 (40 suspicious) in 22 products
+
+Leave-one-product-out results:
+                                                        roc_auc  roc_auc_5star_only  pr_auc  precision  recall     f1
+model                                                                                                                
+Majority class                                            0.500               0.500   0.200      0.000   0.000  0.000
+Single rule: 5 stars = suspicious (sample artifact)       0.766               0.500   0.348      0.348   1.000  0.516
+Single rule: shorter review = more suspicious             0.739               0.784   0.584      0.282   0.725  0.406
+Single rule: near-duplicate similarity (threshold 0.5)    0.599               0.590   0.357      0.375   0.150  0.214
+Signals + Logistic Regression (served by API)             0.740               0.784   0.574      0.400   0.500  0.444
+  The sample holds only 1-, 2- and 5-star reviews and every suspicious one is 5-star, so the 5-star rule looks strong on
+  all 200; compare models on the 5-star-only column. Even there a length-only rule is about as good (small sample).
+
+AUC 95% bootstrap CI for the served model: 0.64-0.84  (wide: only 40 suspicious reviews)
+
+Standardized coefficients (positive = raises suspicion):
+  very_short       +0.892
+  max_sim_same     +0.784
+  same_day_share   +0.739
+  n_words_log      -0.598
+  exclam_count     -0.326
+  mismatch         +0.186
+  unique_ratio     +0.150
+  emoji_count      -0.109
+
+Saved backend\app\models\review_model.joblib

@@ -1,0 +1,7 @@
+,"1 module(s), n=154","2 module(s), n=790","3 module(s), n=1860","4 module(s), n=1185"
+Seller only,0.524,0.584,0.626,0.684
+Reviews only,0.452,0.533,0.618,0.699
+Max concern,0.75,0.868,0.926,0.983
+Noisy-OR,0.727,0.838,0.918,0.97
+Weighted mean,0.75,0.846,0.916,0.97
+Trust engine (mean + escalation),0.75,0.846,0.916,0.971

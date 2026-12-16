@@ -1,0 +1,7 @@
+true_label,score,text,lime_words
+suspicious,0.69,not satisfied bakwas product,"satisfied (+0.12), bakwas (+0.07), not (+0.03), product (+0.00)"
+suspicious,0.69,Good product Nicely packed Deliver on time Highly recommended,"Highly (+0.12), recommended (+0.10), Nicely (+0.03), packed (+0.03), on (-0.02)"
+genuine,0.67,good 👍 product 💯 recommend 👍 thanks daraz 💯 recommend 👍 daraz always shopping from daraz 👍,"recommend (+0.07), daraz (+0.05), from (-0.04), thanks (+0.04), always (-0.02)"
+suspicious,0.67,"parcel received today, amazing quality & same as shown here trusted seller 💯,highly recomm","highly (+0.09), received (+0.05), recommend (+0.04), quality (+0.02), amazing (-0.02)"
+genuine,0.23,achi quailty lag rhi hai price k hisab say compny ka logo nh hai uper yeh. pakistani natio,"hai (-0.09), price (-0.03), achi (-0.02), ka (-0.01), hisab (+0.01)"
+suspicious,0.24,"Airbuds ki sound quality bohat zabardast hai, bass bhi excellent hai aur awaaz bilkul clea","hai (-0.07), highly (+0.07), recommended (+0.06), quality (+0.03), bhi (-0.03)"

@@ -1,0 +1,130 @@
+{
+  "product": {
+    "name": "Leather bag",
+    "url": "https://demo.test/p/suspicious",
+    "price": 1100,
+    "original_price": 6500,
+    "spec_count": 2,
+    "description": "best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now ",
+    "image_urls": [
+      "i0"
+    ],
+    "comparable_prices": [
+      3800,
+      4100,
+      3950,
+      4300,
+      4000,
+      4200,
+      3900,
+      4050
+    ]
+  },
+  "seller": {
+    "name": "New Shop",
+    "rating": 5.0,
+    "positive_rating_pct": 99,
+    "product_count": 6,
+    "review_count": 60,
+    "rating_distribution": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 2,
+      "5": 57
+    },
+    "account_age_days": 25
+  },
+  "reviews": [
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring0",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring1",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring2",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring3",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring4",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring5",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring6",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Best product best seller highly recommended buy now!!!",
+      "reviewer_id": "ring7",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "good",
+      "reviewer_id": "ring0",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "good",
+      "reviewer_id": "ring1",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "good",
+      "reviewer_id": "ring2",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Delivery took four days, the zip works fine and the stitching is solid. Colour matches the photos.",
+      "reviewer_id": "ring3",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 4,
+      "text": "Size is slightly bigger than I expected but the fabric is nice. Packaging was good.",
+      "reviewer_id": "ring4",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 3,
+      "text": "Average quality for the price, the strap feels thin. Arrived a day late.",
+      "reviewer_id": "ring5",
+      "timestamp": "2026-11-05T10:00:00"
+    },
+    {
+      "rating": 5,
+      "text": "Bought for my sister, she liked it. Seller answered my questions quickly before I ordered.",
+      "reviewer_id": "ring6",
+      "timestamp": "2026-11-05T10:00:00"
+    }
+  ]
+}

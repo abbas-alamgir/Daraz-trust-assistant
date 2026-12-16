@@ -1,21 +1,27 @@
-
-# environments and caches
+# Python environments and caches
 venv/
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .vscode/
-.env
 
-# data that teammates regenerate or download themselves (see README.md)
-data/raw/fake_reviews_dataset.csv
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Processed data and regenerated datasets
 data/processed/
+
+# Local training models
 ml/saved_models/
 
-# NOT ignored on purpose (small, needed by everyone):
-# data/synthetic/*.csv   (deterministic generators, seeds fixed)
-# docs/figures/*.png     (EDA charts for the report)
-# docs/run_logs/*.txt    (printed results of each pipeline step)
+# Temporary files
+*.log
+.DS_Store
 
-.vscode/
+# Keep important project assets
+# data/synthetic/*.csv
+# docs/figures/*.png
+# docs/run_logs/*.txt

@@ -1,0 +1,8 @@
+{
+  "name": "daraz-trust-assistant-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension (Manifest V3) for the Daraz Trust Assistant. Tests run in Node with jsdom.",
+  "scripts": { "test": "node --test --test-timeout=30000" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

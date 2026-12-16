@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Daraz Trust Assistant: options</title><link rel="stylesheet" href="options.css"></head>
+<body>
+  <h1>Daraz Trust Assistant: options</h1>
+  <div class="field">
+    <label for="backendUrl">Server address</label>
+    <input id="backendUrl" type="text" spellcheck="false">
+    <div class="hint">Only <code>http://127.0.0.1</code> or <code>http://localhost</code> (any port) are accepted, so page data can only go to your own computer.</div>
+  </div>
+  <div class="field">
+    <label><input id="rememberReviewers" type="checkbox"> Remember reviewers to find groups across products</label>
+    <div class="hint">Sends a hash of each reviewer's displayed name (computed in your browser). The server hashes it again with a secret key before saving, and stores only (hashed reviewer, product). No review text or ratings are stored. Turn off to analyze without remembering anyone.</div>
+  </div>
+  <div class="field">
+    <label><input id="useRelatedPrices" type="checkbox"> Use prices of related items on the page as "similar listings"</label>
+    <div class="hint">May compare against different kinds of products and give false alarms. Typing the prices of truly similar listings into the panel is more reliable.</div>
+  </div>
+  <div class="buttons"><button id="save" type="button">Save</button><button id="test" type="button">Test connection</button></div>
+  <p id="message" class="message" role="status"></p>
+  <script src="src/background_core.js"></script>
+  <script src="options.js"></script>
+</body></html>

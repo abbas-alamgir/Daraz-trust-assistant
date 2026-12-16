@@ -1,0 +1,83 @@
+﻿308 reviews: 160 genuine, 40 suspicious, 108 unsure; 23 products
+
+1) Labeling functions (agreement is partly circular: humans used the same signals):
+                                            votes  coverage_all  fired_on_labeled  fired_on_unsure  agrees_with_human  conflict_rate
+LF                                                                                                                                  
+A_near_duplicate                       suspicious         0.039                 4                8              1.000          0.500
+B_rating_text_mismatch                 suspicious         0.227                39               31              0.256          0.729
+C_generic_short                        suspicious         0.078                13               11              1.000          0.000
+D_same_day_burst                       suspicious         0.055                 5               12              1.000          0.353
+E_promotional                          suspicious         0.114                16               19              0.625          0.486
+G_specific_detail                         genuine         0.208                39               25              0.872          0.422
+H_low_star_complaint[sample shortcut]     genuine         0.380                85               32              1.000          0.436
+   base rate of suspicious among labeled reviews: 0.20 - an LF voting 'suspicious' must beat that.
+   EM estimated class prior: 0.02
+   weak labels: guide rule 30 suspicious / 37 genuine / 241 abstain; EM 8 / 180 / 120
+
+2) Label models vs the human labels (no human label was used to build any of them):
+   guide rule covers 20% of labeled and 25% of the 'unsure' reviews
+   where it votes: accuracy 0.93; suspicious recall 0.28; precision 0.37
+   EM label model, learned P(LF votes suspicious | class):
+     A_near_duplicate           if suspicious 0.40   if genuine 0.04
+     B_rating_text_mismatch     if suspicious 0.45   if genuine 0.23
+     C_generic_short            if suspicious 0.45   if genuine 0.08
+     D_same_day_burst           if suspicious 0.44   if genuine 0.05
+     E_promotional              if suspicious 0.42   if genuine 0.11
+     G_specific_detail          if suspicious 0.00   if genuine 0.00
+                                                        auc_all_200  auc_5star_only
+scorer                                                                             
+Rating only (5 stars = suspicious)                            0.766           0.500
+Review length only (shorter = more suspicious)                0.739           0.784
+LF vote score (suspicious votes - 0.5 x genuine votes)        0.818           0.877
+LF label model: EM posterior                                  0.853           0.882
+LF label model: EM posterior WITH rating shortcut LF          0.903           0.815
+
+Building folds ...
+   done in 9s
+   Self-training: unlabeled reviews given a pseudo-label per fold (of ~100 unsure reviews in the pool), mean:
+     view S, self-training: 57.7
+     view S, self-training t=0.6: 90.7
+     view T, self-training: 0.0
+     view T, self-training t=0.6: 74.3
+
+3) Leave-one-product-out results. 5-star-only AUC is the primary metric; delta = change vs supervised, with a
+   95% interval from a paired bootstrap over products (an interval containing 0 = no demonstrated change):
+                             auc_5star_only  ci5_lo  ci5_hi  auc_all_200  pr_auc_5star  delta_vs_sup  delta_lo  delta_hi
+view method                                                                                                             
+S    sup                              0.784   0.644   0.913        0.741         0.744         0.000     0.000     0.000
+     weak_only [guide rule]           0.855   0.752   0.948        0.748         0.811         0.071    -0.042     0.208
+     weak_only [EM]                   0.717   0.519   0.917        0.700         0.668        -0.067    -0.252     0.086
+     sup+weak [guide rule]            0.813   0.688   0.922        0.759         0.769         0.029    -0.013     0.077
+     sup+weak [EM]                    0.795   0.651   0.925        0.746         0.754         0.011     0.000     0.027
+     self-training                    0.793   0.655   0.915        0.751         0.756         0.009    -0.001     0.021
+     self-training t=0.6              0.768   0.626   0.904        0.725         0.724        -0.016    -0.048     0.014
+     label spreading                  0.548   0.358   0.747        0.551         0.554        -0.236    -0.451    -0.038
+T    sup                              0.806   0.704   0.918        0.769         0.720         0.000     0.000     0.000
+     weak_only [guide rule]           0.733   0.640   0.825        0.721         0.584        -0.072    -0.163    -0.001
+     weak_only [EM]                   0.645   0.496   0.799        0.641         0.529        -0.160    -0.309    -0.038
+     sup+weak [guide rule]            0.796   0.685   0.911        0.766         0.706        -0.009    -0.032     0.012
+     sup+weak [EM]                    0.809   0.707   0.917        0.771         0.717         0.003    -0.013     0.021
+     self-training                    0.806   0.704   0.918        0.769         0.720         0.000     0.000     0.000
+     self-training t=0.6              0.790   0.666   0.921        0.765         0.692        -0.016    -0.053     0.020
+     label spreading                  0.749   0.644   0.831        0.702         0.581        -0.057    -0.149     0.010
+
+4) Learning curve: only n human labels per training set; the other labels are hidden (treated as unlabeled).
+   view S done (45s)
+   view T done (54s)
+
+   5-star-only ROC-AUC by number of human labels (mean of 4 random draws; 190 = all labels):
+labels                  15     30     60     120    190
+view method                                            
+S    label spreading  0.503  0.560  0.528  0.548  0.548
+     self-training    0.672  0.655  0.695  0.772  0.793
+     sup              0.666  0.648  0.690  0.761  0.784
+     sup+weak         0.809  0.804  0.819  0.828  0.813
+T    label spreading  0.644  0.661  0.722  0.730  0.749
+     self-training    0.601  0.581  0.674  0.773  0.806
+     sup              0.601  0.581  0.674  0.773  0.806
+     sup+weak         0.739  0.727  0.741  0.780  0.796
+
+Best change vs supervised: S / weak_only [guide rule]: delta +0.071 (95% interval -0.042 to +0.208)
+  -> no demonstrated gain at full labels: the served review model stays as it is.
+
+Tables in docs/weak_supervision_*.csv, figures in docs/figures/weak_supervision_*.png (54s)

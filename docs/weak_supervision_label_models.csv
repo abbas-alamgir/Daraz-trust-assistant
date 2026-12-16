@@ -1,0 +1,6 @@
+scorer,auc_all_200,auc_5star_only
+Rating only (5 stars = suspicious),0.766,0.5
+Review length only (shorter = more suspicious),0.739,0.784
+LF vote score (suspicious votes - 0.5 x genuine votes),0.818,0.877
+LF label model: EM posterior,0.853,0.882
+LF label model: EM posterior WITH rating shortcut LF,0.903,0.815

@@ -1,0 +1,8 @@
+LF,votes,coverage_all,fired_on_labeled,fired_on_unsure,agrees_with_human,conflict_rate
+A_near_duplicate,suspicious,0.039,4,8,1.0,0.5
+B_rating_text_mismatch,suspicious,0.227,39,31,0.256,0.729
+C_generic_short,suspicious,0.078,13,11,1.0,0.0
+D_same_day_burst,suspicious,0.055,5,12,1.0,0.353
+E_promotional,suspicious,0.114,16,19,0.625,0.486
+G_specific_detail,genuine,0.208,39,25,0.872,0.422
+H_low_star_complaint[sample shortcut],genuine,0.38,85,32,1.0,0.436

@@ -1,0 +1,100 @@
+﻿train=4285 val=858 test=857; suspicious share 0.121
+
+1) VALIDATION, full (12) features (threshold = best F1 on validation):
+                                model  precision  recall    f1  roc_auc  pr_auc
+                              XGBoost      0.924   0.702 0.798    0.891   0.793
+                        Random Forest      0.947   0.683 0.793    0.891   0.786
+                    Gradient Boosting      0.911   0.692 0.787    0.892   0.783
+                  Logistic Regression      0.843   0.673 0.749    0.888   0.772
+               Hist Gradient Boosting      0.902   0.712 0.796    0.892   0.770
+                     MLP (neural net)      0.970   0.625 0.760    0.860   0.763
+                            SVM (RBF)      0.847   0.692 0.762    0.868   0.748
+                          k-NN (k=15)      0.917   0.635 0.750    0.851   0.727
+                          Naive Bayes      0.853   0.615 0.715    0.856   0.703
+                        Decision Tree      0.787   0.673 0.725    0.846   0.676
+Single-feature rule (price_deviation)      0.810   0.490 0.611    0.828   0.638
+                       Majority class      0.000   0.000 0.000    0.500   0.121
+
+1) VALIDATION, deployable (10) features (threshold = best F1 on validation):
+                          model  precision  recall    f1  roc_auc  pr_auc
+                  Random Forest      0.943   0.635 0.759    0.823   0.722
+              Gradient Boosting      0.957   0.644 0.770    0.833   0.720
+                        XGBoost      0.971   0.635 0.767    0.832   0.719
+               MLP (neural net)      0.939   0.596 0.729    0.805   0.694
+         Hist Gradient Boosting      0.957   0.644 0.770    0.830   0.692
+            Logistic Regression      0.824   0.587 0.685    0.817   0.679
+                    k-NN (k=15)      0.831   0.615 0.707    0.817   0.678
+                      SVM (RBF)      0.783   0.625 0.695    0.805   0.677
+                  Decision Tree      0.882   0.644 0.744    0.832   0.661
+                    Naive Bayes      0.869   0.510 0.642    0.813   0.632
+Single-feature rule (pct_4star)      0.583   0.471 0.521    0.772   0.499
+                 Majority class      0.000   0.000 0.000    0.500   0.121
+
+2) Imbalance strategies, Gradient Boosting, deployable features (validation):
+               strategy  precision  recall    f1  roc_auc  pr_auc
+                   none      0.944   0.654 0.773    0.837   0.726
+balanced sample weights      0.957   0.644 0.770    0.833   0.720
+    random oversampling      0.957   0.644 0.770    0.832   0.715
+   random undersampling      0.848   0.644 0.732    0.818   0.693
+                  SMOTE      0.944   0.644 0.766    0.820   0.733
+
+Selected on validation PR-AUC: {'full (12)': 'XGBoost', 'deployable (10)': 'Random Forest'}
+
+3) TEST results (evaluated once), threshold fixed from validation:
+       features                                 model  precision  recall    f1  roc_auc  pr_auc
+deployable (10)                Hist Gradient Boosting      0.985   0.644 0.779    0.836   0.748
+deployable (10)                     Gradient Boosting      1.000   0.615 0.762    0.824   0.745
+deployable (10)                               XGBoost      1.000   0.625 0.769    0.828   0.745
+deployable (10)                         Random Forest      0.957   0.644 0.770    0.821   0.741
+deployable (10)                             SVM (RBF)      0.812   0.625 0.707    0.825   0.723
+deployable (10)                      MLP (neural net)      0.930   0.510 0.658    0.821   0.703
+deployable (10)                         Decision Tree      0.872   0.654 0.747    0.825   0.693
+deployable (10)                           k-NN (k=15)      0.824   0.587 0.685    0.808   0.673
+deployable (10)                   Logistic Regression      0.847   0.481 0.613    0.816   0.655
+deployable (10)                           Naive Bayes      0.889   0.385 0.537    0.812   0.652
+deployable (10)       Single-feature rule (pct_4star)      0.457   0.356 0.400    0.711   0.449
+deployable (10)                        Majority class      0.000   0.000 0.000    0.500   0.121
+      full (12)                         Random Forest      1.000   0.654 0.791    0.885   0.810
+      full (12)                Hist Gradient Boosting      0.924   0.702 0.798    0.894   0.808
+      full (12)                               XGBoost      0.973   0.692 0.809    0.884   0.807
+      full (12)                     Gradient Boosting      0.923   0.692 0.791    0.880   0.805
+      full (12)                   Logistic Regression      0.908   0.663 0.767    0.896   0.803
+      full (12)                             SVM (RBF)      0.875   0.673 0.761    0.887   0.801
+      full (12)                      MLP (neural net)      1.000   0.577 0.732    0.874   0.784
+      full (12)                           Naive Bayes      0.901   0.615 0.731    0.872   0.755
+      full (12)                           k-NN (k=15)      0.971   0.654 0.782    0.843   0.730
+      full (12)                         Decision Tree      0.895   0.654 0.756    0.852   0.686
+      full (12) Single-feature rule (price_deviation)      0.852   0.500 0.630    0.830   0.660
+      full (12)                        Majority class      0.000   0.000 0.000    0.500   0.121
+
+Final deployable model: Random Forest, threshold 0.480
+  test ROC-AUC 0.821 (95% CI 0.77-0.88), PR-AUC 0.741 (95% CI 0.66-0.81)
+
+4) 5-fold stratified CV on train+validation, deployable features (PR-AUC mean +/- std):
+  Random Forest            0.740 +/- 0.030
+  Gradient Boosting        0.750 +/- 0.029
+  XGBoost                  0.745 +/- 0.025
+  Logistic Regression      0.684 +/- 0.025
+
+5) Feature importance for Random Forest (deployable features):
+            feature  permutation_drop_in_PR_AUC  mutual_information
+      product_count                      0.2877              0.1438
+       review_count                      0.0269              0.0483
+          pct_5star                      0.0111              0.0784
+positive_rating_pct                      0.0104              0.0607
+          pct_4star                      0.0094              0.0948
+             rating                      0.0074              0.1037
+   account_age_days                      0.0051              0.0136
+          pct_3star                      0.0047              0.0730
+          pct_2star                     -0.0001              0.0200
+          pct_1star                     -0.0095              0.0504
+
+6) Calibration of the deployed score (test set):
+  Brier score, uncalibrated: 0.0498  (lower is better; always predicting the base rate = 0.1066)
+  Brier score, isotonic-calibrated on validation: 0.0440
+
+7) Test ROC-AUC when a share of feature values is randomly hidden (mean of 5 repeats):
+  full (12)        0% hidden: 0.884  20% hidden: 0.865  40% hidden: 0.838  60% hidden: 0.782
+  deployable (10)  0% hidden: 0.821  20% hidden: 0.816  40% hidden: 0.808  60% hidden: 0.778
+
+Saved seller_model_deployable.joblib (10 features), tables in docs/, figures in docs/figures/

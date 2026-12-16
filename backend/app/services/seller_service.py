@@ -82,7 +82,7 @@ def analyze_seller(seller: SellerIn) -> SellerResult:
         evidence = [Evidence(**e) for e in to_evidence_list(expl)]
 
     result = SellerResult(
-        module="seller",
+        module="seller_analysis",
         available=prediction["available"],
         risk_level=prediction["risk_level"],
         risk_score=prediction["risk_score"],

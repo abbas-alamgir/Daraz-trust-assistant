@@ -1,0 +1,55 @@
+﻿python : Traceback (most recent call last):
+At D:\Projects\Daraz-trust-assistant\scripts\run_models.ps1:22 char:5
++     python "ml\$s.py" 2>&1 | Tee-Object -Variable log
++     ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent  
+   call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\Projects\Daraz-trust-assistant\ml\explain_models.py", 
+line 216, in <module>
+1) SELLER (Random Forest, 857 test sellers, 70 flagged at the model's threshold)
+   SHAP additivity: base + sum(SHAP) equals the predicted probability (max error 4.3e-15)
+   SHAP vs the API's hide-one-feature explanation on flagged sellers: Spearman 0.71 (median 0.77), same top feature 63%, top-3 overlap 69%
+   Global importance (all test sellers):
+                     mean_abs_SHAP  mean_abs_hide_one  impurity_importance
+product_count                0.123              0.062                0.229
+review_count                 0.066              0.051                0.118
+pct_4star                    0.059              0.018                0.130
+rating                       0.056              0.026                0.137
+pct_5star                    0.037              0.020                0.084
+pct_3star                    0.036              0.017                0.081
+positive_rating_pct          0.027              0.025                0.074
+pct_1star                    0.023              0.013                0.062
+account_age_days             0.022              0.011                0.048
+pct_2star                    0.013              0.009                0.038
+   Deletion test: mean DROP in the suspiciousness score when the k most-raising features are replaced by typical values
+   (a faithful explanation drops the score more than random features do):
+    SHAP  hide-one-feature (API)  random features
+k                                                
+1  0.331                   0.376            0.045
+2  0.526                   0.536            0.121
+3  0.634                   0.604            0.200
+4  0.709                   0.663            0.271
+
+2) PRODUCT (Isolation Forest, 644 test listings, 53 flagged): SHAP total vs anomaly score correlation 0.996
+   Does the explanation name a feature group the generator really used to make the listing anomalous?
+                        flagged  SHAP top group is a true cause  API 'group alone' top group is a true cause  both name the same top group
+kind                                                                                                                                      
+fake_low_price               33                             1.0                                          1.0                         0.939
+misleading_description       11                             1.0                                          1.0                         1.000
+   Rank agreement of the two group explanations on flagged listings: Spearman 0.93
+
+3) REVIEW signals (Logistic Regression), 40 flagged reviews: LIME vs exact linear contributions: Spearman 0.98, same top feature 98%; LIME stability (same top feature with two random seeds) 100%
+
+4) REVIEW text (word TF-IDF + Logistic Regression, leave-one-product-out): ROC-AUC 0.75, 5-star-only 0.77  -> weak model: examples below are ILLUSTRATIVE of the method, not findings.
+   [suspicious score 0.69] 'not satisfied bakwas product' -> satisfied (+0.12), bakwas (+0.07), not (+0.03), product (+0.00)
+   [suspicious score 0.69] 'Good product Nicely packed Deliver on time Highly recommende' -> Highly (+0.12), recommended (+0.10), Nicely (+0.03), packed (+0.03), on (-0.02)
+    print(f"   [{r['true_label']:10s} score {r['score']:.2f}] 
+{r['text'][:60]!r} -> {r['lime_words']}")
+  File "C:\Users\mrdan\AppData\Local\Programs\Python\Python312\Lib\en
+codings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character 
+'\U0001f44d' in position 33: character maps to <undefined>

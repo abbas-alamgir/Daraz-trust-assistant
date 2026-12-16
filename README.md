@@ -25,9 +25,28 @@ Chrome extension -> FastAPI backend -> preprocessing -> three models -> trust en
 | 1 | Environment, folders, schemas, FastAPI skeleton | done |
 | 2 | Data: synthetic generators, public review loader, labeling guide | done |
 | 3 | EDA and leakage-safe train/val/test splits | done (scripts in `ml/`) |
-| 4-12 | Models, trust engine, API, extension, evaluation, report | not started |
+| 4 | Review module (NLP): experiments + served model | done: `ml/review_*.py`, `ml/save_review_model.py`, `POST /api/v1/analyze/reviews` |
+| 5 | Seller module (synthetic data): experiments + served model | done: `ml/seller_models.py`, `POST /api/v1/analyze/seller` |
+| 6 | Product (listing anomaly) module (synthetic data) | done: `ml/product_models.py`, `ml/product_image_hash_demo.py`, `POST /api/v1/analyze/product`; notes in `docs/notes_products.md` |
+| 7 | Weak supervision (labeling functions, self-training, label spreading) | done: `ml/labeling_functions.py`, `ml/weak_supervision.py`; notes in `docs/notes_weak_supervision.md` |
+| 8 | Graph analysis (review-ring detection, synthetic benchmark) | done: `ml/graph_analysis.py`, `POST /api/v1/analyze/graph`; notes in `docs/notes_graph.md` |
+| 9 | Trust engine + explainability | done: `POST /api/v1/analyze`, `ml/trust_engine_eval.py`, `ml/explain_models.py`; notes in `docs/notes_trust_engine.md`, `docs/notes_explainability.md` |
+| 10 | Chrome extension (button on Daraz product pages) | done, written and unit-tested without a real browser or daraz.pk: `extension/`, `docs/notes_extension.md` |
+| 11-12 | Final evaluation, report, slides, Docker | not started |
 
-See `docs/TEAM_HANDOVER.md` for who does what next.
+Results so far are in `docs/experiment_log.md`, `docs/notes_reviews.md`, `docs/notes_products.md`, `docs/notes_weak_supervision.md`, `docs/notes_graph.md`, `docs/notes_trust_engine.md`, `docs/notes_explainability.md` and `docs/notes_extension.md`.
+
+## Quick start (Windows PowerShell, from the project root)
+
+```
+.\scripts\setup.ps1                 # once: Python 3.12 venv + packages
+.\venv\Scripts\Activate.ps1
+.\scripts\run_all.ps1               # data pipeline, models, tests (a few minutes)
+.\scripts\run_backend.ps1           # API at http://127.0.0.1:8000/docs
+```
+
+Works without the Kaggle review file: the public-data review experiments are skipped (with a message)
+and everything else, including both served models, still runs. See "Data setup" to add it.
 
 ## Setup (Windows, VS Code)
 
@@ -75,11 +94,29 @@ or one step at a time, in this order:
 ```
 python ml/synthetic_sellers.py
 python ml/synthetic_products.py
-python ml/load_public_reviews.py
-python ml/eda_reviews.py
+python ml/load_public_reviews.py   # needs the Kaggle file (optional)
+python ml/eda_reviews.py           # needs the Kaggle file (optional)
 python ml/eda_sellers.py
 python ml/eda_products.py
-python ml/make_splits.py        # takes a few minutes (near-duplicate search)
+python ml/make_splits.py        # sellers + products always; reviews (a few minutes) only if the Kaggle file was loaded
+```
+
+Then the models (`.\scripts\run_models.ps1`, or one by one):
+
+```
+python ml/review_baseline.py       # Kaggle data needed
+python ml/review_models.py         # Kaggle data needed
+python ml/review_daraz_eval.py     # Kaggle data needed (uses the saved public model)
+python ml/review_embeddings.py     # optional, needs requirements-embeddings.txt
+python ml/save_review_model.py     # the review model the API serves (Daraz CSV only)
+python ml/seller_models.py         # seller experiments + the seller model the API serves
+python ml/weak_supervision.py      # weak supervision experiments (Daraz CSV only, about a minute)
+python ml/explain_models.py        # SHAP / LIME checks of the explanations (needs the models above)
+python ml/trust_engine_eval.py     # trust engine scenarios, simulation, weight sensitivity
+python ml/graph_analysis.py        # graph experiments (about 30 seconds, writes graph_params.json)
+python ml/product_models.py        # product experiments + the product model the API serves
+python ml/product_image_hash_demo.py   # image hashing experiment (generated images)
+python ml/product_real_check.py    # optional: score hand-collected real listings (data/raw/daraz_listings.csv)
 ```
 
 Outputs: charts in `docs/figures/`, printed results in `docs/run_logs/`, and split files in
@@ -92,22 +129,68 @@ validation or test rows.
 
 ## Run the backend
 
+Always from the **project root** (the code imports `backend.app...`), venv active:
+
 ```
-cd backend
-python -m uvicorn app.main:app --reload
+python -m uvicorn backend.app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000/docs (interactive API page) and http://127.0.0.1:8000/api/v1/health.
+Open http://127.0.0.1:8000/docs (interactive API page). Endpoints:
+
+| Method | Path | Body | Notes |
+|---|---|---|---|
+| GET | `/api/v1/health` | none | `{"status": "ok"}` |
+| POST | `/api/v1/analyze` | `AnalyzeRequest` | **the main endpoint**: runs all four modules and returns the explained `TrustReport` (score, level, per-module contributions, ranked evidence, summary, limitations) |
+| POST | `/api/v1/analyze/seller` | `SellerIn` | works with missing fields; below 40% of features returns `available: false` |
+| POST | `/api/v1/analyze/product` | `ProductIn` | price, comparable prices, original price, spec count, description, images; below 40% of details returns `available: false` |
+| POST | `/api/v1/analyze/graph` | `GraphIn` | (hashed reviewer id, product id) per review, max 10,000; needs several products, a single product returns `available: false` |
+| POST | `/api/v1/analyze/reviews` | `{"reviews": [{"rating": 5, "text": "...", "timestamp": "..."}]}` | reviews of ONE product; needs at least 5, else `available: false` |
+
+Tests: `python -m pytest backend/tests -q` (77 tests). The bare address `/` redirects to `/docs`.
+
+Served models live in `backend/app/models/` (`seller_model_deployable.joblib`, `review_model.joblib`, `product_model.joblib`, `graph_params.json`).
+They are re-created by `ml/seller_models.py`, `ml/save_review_model.py` and `ml/product_models.py`. Load only files made by this project.
+
+## Try the full analysis (demo)
+
+```
+python ml/seed_graph_store.py --demo-ring     # synthetic review ring so the reviewer-network module shows up
+python ml/make_demo_requests.py               # writes docs/demo_requests/*.json (already included)
+.\scripts\run_backend.ps1
+```
+
+Open http://127.0.0.1:8000/docs -> `POST /api/v1/analyze` -> Try it out -> paste a file from `docs/demo_requests/`
+(`clean.json`, `suspicious_everything.json`, `bad_seller_only.json`, ...). Reviewer ids are stored only as keyed hashes in
+`data/processed/graph_store.sqlite3` (git-ignored). Switch storing off with `$env:DARAZ_GRAPH_INGEST = "0"`.
+
+## Browser extension
+
+See `extension/README.md`. Install: `chrome://extensions` -> Developer mode -> Load unpacked -> the `extension` folder. Tests:
+`.\scripts\test_extension.ps1` (needs Node.js). The API is hardened for it: no CORS, Host-header allow-list, request size limit.
+
+## Troubleshooting
+
+- **The server stops at start-up with a model/scikit-learn error** (for example `TypeError: __cinit__() takes exactly 4 positional
+  arguments`, or a long list of `InconsistentVersionWarning`): the `*.joblib` model files in `backend/app/models/` were made with a
+  different scikit-learn version. They are generated on YOUR computer and are not part of the zip. Run `.\scripts\run_all.ps1`
+  (or `.\scripts\run_models.ps1` if the data pipeline has run before), then `.\scripts\run_backend.ps1`.
+- **Red text such as `NativeCommandError` or `FutureWarning` while a script runs** is only PowerShell displaying Python warnings in
+  red; the step continues. A step is a real failure only when the script stops with "Step failed: <name>".
+- **`UnicodeEncodeError: 'charmap' codec can't encode character`**: a review with an emoji was printed to a Windows console. Fixed in the
+  scripts (UTF-8 is switched on); if you ever see it in a script you run by hand, first run `$env:PYTHONUTF8 = "1"`.
+- Numbers you get may differ from the notes in the third decimal (different scikit-learn versions give slightly different models).
+- **Chrome says "Manifest file is missing or unreadable"** when loading the extension: you chose the project folder. Choose the
+  `extension` folder inside it (the one that contains `manifest.json`).
 
 ## Folder map
 
 ```
-backend/app/   FastAPI app (main.py, schemas.py = shared input/output contract)
+backend/app/   FastAPI app (main.py, schemas.py = shared input/output contract, services/, models/)
 extension/     Chrome extension (Manifest V3)
 ml/            data generators, loaders, EDA, splits, (later) model training
 data/          raw/ and processed/ are NOT in Git; synthetic/ is
 docs/          labeling guide, experiment log, handover, figures, run logs
-scripts/       run_pipeline.ps1
+scripts/       setup, run_all, run_pipeline, run_models, run_tests, run_backend (.ps1)
 ```
 
 ## Academic integrity

@@ -1,0 +1,7 @@
+case,assessment,score,information,strong_alarm_from,seller_concern,reviews_concern,product_concern,graph_concern
+clean,Low risk,0.1288,0.6167,-,0.13,0.0,0.19,
+suspicious_everything,Very high risk,0.9022,0.875,"Review analysis, Reviewer-network analysis, Listing analysis",0.66,1.0,1.0,1.0
+bad_seller_only,Moderate risk,0.3458,0.6167,-,0.66,0.0,0.19,
+manipulated_reviews_only,Moderate risk,0.3271,0.625,Review analysis,0.13,1.0,0.19,
+odd_listing_only,Moderate risk,0.3238,0.8667,Listing analysis,0.13,0.0,1.0,0.0
+product_page_only,Insufficient evidence,0.1917,0.25,-,,,0.19,

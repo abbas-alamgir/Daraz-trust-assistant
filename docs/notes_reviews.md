@@ -97,3 +97,10 @@ review plus evidence (similar wording, same-day burst, style, rating/text mismat
    300-dim version, and the dataset has clear word-level cues.
 9. **What would you do with more time?** Collect more labeled reviews with two annotators, fine-tune
    a multilingual transformer, better Roman Urdu sentiment, reviewer-level features.
+
+## Update after Piece 7: compare with trivial baselines
+The Daraz sample contains only 1-, 2- and 5-star reviews and every suspicious review is 5-star. A rule "5 stars =
+suspicious" scores AUC 0.766 on all 200 labeled reviews (higher than the served 0.740), and on 5-star reviews only a
+rule "shorter = more suspicious" matches the served model (0.784). Say this in the report and see
+`docs/notes_weak_supervision.md`. Next data collection: include 3- and 4-star reviews and long suspicious ones.
+

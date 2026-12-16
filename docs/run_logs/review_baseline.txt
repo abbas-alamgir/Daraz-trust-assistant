@@ -1,0 +1,35 @@
+﻿python : D:\Projects\Daraz-trust-assistant\venv\Lib\site-packages\skl
+earn\linear_model\_logistic.py:1556: FutureWarning: 'C' was 
+deprecated in version 1.10 and will be removed in 1.14. Use alpha 
+instead. Note that setting the new parameter alpha=1/C gives the 
+same results as the old C. You can avoid this warning by setting 
+alpha and leaving C to its default.
+At D:\Projects\Daraz-trust-assistant\scripts\run_models.ps1:22 char:5
++     python "ml\$s.py" 2>&1 | Tee-Object -Variable log
++     ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Projects\Dar...to it 
+   s default.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(depr_msg, FutureWarning)
+train=28866  val=5773
+TF-IDF features: 79196
+
+Validation results:
+                               accuracy  precision  recall      f1  roc_auc  pr_auc
+model                                                                             
+Majority class                  0.5003     0.0000  0.0000  0.0000     0.50  0.4997
+TF-IDF + Logistic Regression    0.9267     0.9457  0.9054  0.9251     0.98  0.9816
+
+Words pushing toward genuine (OR): ['at', 'even', 'or', 'from', 'all', 'no', 'on', 'after', 'but', 'in', 'its', 'when', 'much', 'though', 'out']
+Words pushing toward computer-generated (CG): ['the only', 'the', 'will keep', 'and the', 'and it', 'that it', 'the story', 'had to', 'wide', 'also', 'lot of', 'couple', 'has the', 'will', 'is']
+
+Misclassified: 423 of 5773. Examples:
+                                                                                          text  label  pred  prob_cg
+59                                               It is nice bowl and have had a fast shipping!      0     1    0.817
+67                                              Does not do a very good job; difficult to use.      0     1    0.521
+112  baby like it! Thermal insulation helps to keep the food warmer.\n\nThe thermal insulat...      1     0    0.282
+141                                 Terrible, complete waste of money. Not a whole lot to say.      1     0    0.274
+211                        LESS THEN 1 YEAR OLD, BUT NO MORE!!  I've had mine for 2 months now      1     0    0.090
+
+Saved model, confusion matrix figure and results table.

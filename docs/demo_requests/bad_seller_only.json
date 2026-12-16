@@ -1,0 +1,114 @@
+{
+  "product": {
+    "name": "Leather bag",
+    "url": "https://demo.test/p/clean",
+    "price": 4000,
+    "original_price": 4900,
+    "spec_count": 9,
+    "description": "feature0 detail0 spec0 material0 size0 feature1 detail1 spec1 material3 size1 feature2 detail2 spec2 material6 size2 feature3 detail3 spec3 material9 size3 feature4 detail4 spec4 material12 size4 feature5 detail5 spec5 material15 size0 feature6 detail6 spec6 material18 size1 feature7 detail7 spec7 material21 size2 feature8 detail8 spec8 material24 size3 feature9 detail0 spec9 material27 size4 feature10 detail1 spec10 material30 size0 feature11 detail2 spec11 material33 size1 feature12 detail3 spec12 material36 size2 feature13 detail4 spec13 material39 size3 feature14 detail5 spec14 material42 size4 feature15 detail6 spec15 material45 size0 feature16 detail7 spec16 material48 size1 feature17 detail8 spec17 material51 size2 feature18 detail0 spec18 material54 size3 feature19 detail1 spec19 material57 size4 feature20 detail2 spec20 material60 size0 feature21 detail3 spec21 material63 size1 feature22 detail4 spec22 material66 size2 feature23 detail5 spec23 material69 size3 feature24 detail6 spec24 material72 size4 feature25 detail7 spec25 material75 size0 feature26 detail8 spec26 material78 size1 feature27 detail0 spec27 material81 size2 feature28 detail1 spec28 material84 size3 feature29 detail2 spec29 material87 size4 feature30 detail3 spec30 material90 size0 feature31 detail4 spec31 material93 size1 feature32 detail5 spec32 material96 size2 feature33 detail6 spec33 material99 size3 feature34 detail7 spec34 material102 size4 feature35 detail8 spec35 material105 size0 feature36 detail0 spec36 material108 size1 feature37 detail1 spec37 material111 size2 feature38 detail2 spec38 material114 size3 feature39 detail3 spec39 material117 size4 feature40 detail4 spec40 material120 size0 feature41 detail5 spec41 material123 size1 feature42 detail6 spec42 material126 size2 feature43 detail7 spec43 material129 size3 feature44 detail8 spec44 material132 size4 feature45 detail0 spec45 material135 size0 feature46 detail1 spec46 material138 size1 feature47 detail2 spec47 material141 size2 feature48 detail3 spec48 material144 size3 feature49 detail4 spec49 material147 size4 feature50 detail5 spec50 material150 size0 feature51 detail6 spec51 material153 size1 feature52 detail7 spec52 material156 size2 feature53 detail8 spec53 material159 size3 feature54 detail0 spec54 material162 size4 feature55 detail1 spec55 material165 size0 feature56 detail2 spec56 material168 size1 feature57 detail3 spec57 material171 size2 feature58 detail4 spec58 material174 size3 feature59 detail5 spec59 material177 size4 feature60 detail6 spec60 material180 size0 feature61 detail7 spec61 material183 size1 feature62 detail8 spec62 material186 size2 feature63 detail0 spec63 material189 size3 feature64 detail1 spec64 material192 size4 feature65 detail2 spec65 material195 size0 feature66 detail3 spec66 material198 size1 feature67 detail4 spec67 material201 size2 feature68 detail5 spec68 material204 size3 feature69 detail6 spec69 material207 size4 feature70 detail7 spec70 material210 size0 feature71 detail8 spec71 material213 size1 feature72 detail0 spec72 material216 size2 feature73 detail1 spec73 material219 size3 feature74 detail2 spec74 material222 size4 feature75 detail3 spec75 material225 size0 feature76 detail4 spec76 material228 size1 feature77 detail5 spec77 material231 size2 feature78 detail6 spec78 material234 size3 feature79 detail7 spec79 material237 size4",
+    "image_urls": [
+      "i0",
+      "i1",
+      "i2",
+      "i3",
+      "i4"
+    ],
+    "comparable_prices": [
+      3800,
+      4100,
+      3950,
+      4300,
+      4000,
+      4200,
+      3900,
+      4050
+    ]
+  },
+  "seller": {
+    "name": "New Shop",
+    "rating": 5.0,
+    "positive_rating_pct": 99,
+    "product_count": 6,
+    "review_count": 60,
+    "rating_distribution": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 2,
+      "5": 57
+    },
+    "account_age_days": 25
+  },
+  "reviews": [
+    {
+      "rating": 5,
+      "text": "Delivery took four days, the zip works fine and the stitching is solid. Colour matches the photos.",
+      "reviewer_id": "user0"
+    },
+    {
+      "rating": 4,
+      "text": "Size is slightly bigger than I expected but the fabric is nice. Packaging was good.",
+      "reviewer_id": "user1"
+    },
+    {
+      "rating": 3,
+      "text": "Average quality for the price, the strap feels thin. Arrived a day late.",
+      "reviewer_id": "user2"
+    },
+    {
+      "rating": 5,
+      "text": "Bought for my sister, she liked it. Seller answered my questions quickly before I ordered.",
+      "reviewer_id": "user3"
+    },
+    {
+      "rating": 2,
+      "text": "Colour faded after two washes, disappointed. Support offered a partial refund.",
+      "reviewer_id": "user4"
+    },
+    {
+      "rating": 4,
+      "text": "Good for daily office use, fits a 14 inch laptop with a little room to spare.",
+      "reviewer_id": "user5"
+    },
+    {
+      "rating": 5,
+      "text": "The handle is comfortable and the lining is neat. I use it every day on the bus.",
+      "reviewer_id": "user6"
+    },
+    {
+      "rating": 3,
+      "text": "Looks nicer in the pictures; the leather smells a bit strong at first but that fades.",
+      "reviewer_id": "user7"
+    },
+    {
+      "rating": 4,
+      "text": "Ordered on Monday, it arrived Thursday in a sturdy box. Two inside pockets, one is small.",
+      "reviewer_id": "user8"
+    },
+    {
+      "rating": 1,
+      "text": "Strap tore at the stitching after three weeks. Returned it and got my money back.",
+      "reviewer_id": "user9"
+    },
+    {
+      "rating": 5,
+      "text": "Exactly what I wanted for travel, light and roomy. Zipper glides well.",
+      "reviewer_id": "user10"
+    },
+    {
+      "rating": 4,
+      "text": "Decent value. The colour is a deeper brown than the photo but I like it.",
+      "reviewer_id": "user11"
+    },
+    {
+      "rating": 2,
+      "text": "Smaller than I thought from the description. Laptop does not fit, only a tablet.",
+      "reviewer_id": "user12"
+    },
+    {
+      "rating": 5,
+      "text": "Gift for my father, he carries his papers in it. Looks smart and holds its shape.",
+      "reviewer_id": "user13"
+    }
+  ]
+}

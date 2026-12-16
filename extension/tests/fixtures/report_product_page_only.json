@@ -1,0 +1,151 @@
+{
+ "analysis_id": "f1d4150a-3af3-4713-a634-308332f606aa",
+ "overall_risk_score": 0.1917,
+ "assessment": "Insufficient evidence",
+ "information_completeness": 0.25,
+ "seller": {
+  "module": "seller_analysis",
+  "available": false,
+  "risk_level": "insufficient_evidence",
+  "risk_score": null,
+  "score_type": null,
+  "assessment_basis": null,
+  "decision_threshold": null,
+  "signals": [],
+  "evidence": [],
+  "confidence": null,
+  "data_quality_status": null,
+  "data_completeness": null,
+  "available_features": null,
+  "total_features": null,
+  "missing_features": [],
+  "limitations": [
+   "No seller information was provided."
+  ]
+ },
+ "reviews": {
+  "module": "review_analysis",
+  "available": false,
+  "total_reviews_analyzed": 0,
+  "potentially_suspicious": 0,
+  "suspicious_percentage": 0.0,
+  "risk_score": null,
+  "signals": [],
+  "suspicious_review_indices": [],
+  "review_scores": [],
+  "evidence": [],
+  "limitations": [
+   "At least 5 reviews of the product are needed (got 0): the signals compare reviews with each other.",
+   "Trained on 200 hand-labeled Daraz reviews (40 suspicious) from a few dozen products; leave-one-product-out ROC-AUC 0.74 (95% CI 0.64-0.84).",
+   "On 5-star reviews only (where every suspicious review in our sample sits) the ROC-AUC is 0.784; a rule using only review length scores 0.784, so the model is not yet clearly better than 'short reviews look suspicious'.",
+   "Labels follow written rules, not confirmed fraud, so scores mean 'looks suspicious', never 'is fake'.",
+   "Sentiment lexicon is small; Urdu-script reviews are barely covered. Expect false alarms on short genuine reviews."
+  ],
+  "confidence": null
+ },
+ "product": {
+  "module": "product_analysis",
+  "available": true,
+  "risk_level": "below_threshold",
+  "risk_score": 0.3513,
+  "score_type": "anomaly_percentile",
+  "assessment_basis": "model_score",
+  "decision_threshold": 0.9163,
+  "signals": [],
+  "evidence": [],
+  "data_quality_status": "complete",
+  "data_completeness": 1.0,
+  "available_features": 7,
+  "total_features": 7,
+  "missing_features": [],
+  "limitations": [
+   "The model was fitted on synthetic listings. The score says how unusual a listing looks, not that it is fraud, and says nothing proven about real Daraz listings.",
+   "The score is an anomaly percentile (share of reference listings that look more normal), not a probability.",
+   "Genuine unusual listings (new brands, clearance sales, niche products) can also look anomalous.",
+   "Repeated-wording share is computed from the description text with our own definition, not validated on real pages."
+  ]
+ },
+ "graph": {
+  "module": "graph_analysis",
+  "available": false,
+  "ring_check_possible": false,
+  "risk_score": null,
+  "n_reviews": 0,
+  "n_reviewers": 0,
+  "n_products": 0,
+  "multi_product_reviewers": 0,
+  "flagged_communities": [],
+  "repeat_reviewers": [],
+  "evidence": [
+   {
+    "module": "graph_analysis",
+    "signal_name": "no_reviewer_ids",
+    "description": "[data gap] No reviewer ids were sent, so reviewer networks cannot be checked. Not treated as low or high risk.",
+    "severity": "low"
+   }
+  ],
+  "limitations": []
+ },
+ "module_contributions": [
+  {
+   "module": "seller",
+   "available": false,
+   "concern": null,
+   "reliability": 0.0,
+   "weight": 0.0,
+   "contribution": null,
+   "note": null
+  },
+  {
+   "module": "reviews",
+   "available": false,
+   "concern": null,
+   "reliability": 0.0,
+   "weight": 0.0,
+   "contribution": null,
+   "note": null
+  },
+  {
+   "module": "product",
+   "available": true,
+   "concern": 0.1917,
+   "reliability": 1.0,
+   "weight": 1.0,
+   "contribution": 0.1917,
+   "note": null
+  },
+  {
+   "module": "graph",
+   "available": false,
+   "concern": null,
+   "reliability": 0.0,
+   "weight": 0.0,
+   "contribution": null,
+   "note": null
+  }
+ ],
+ "summary": "There is not enough reliable information for an overall assessment. The largest contribution comes from the listing analysis (concern 0.19 on a 0-1 scale where 0.5 is that module's alert level). Not assessed (missing data, not treated as low risk): Seller analysis, Review analysis, Reviewer-network analysis. This describes unusual patterns, not proof of fraud.",
+ "escalation": null,
+ "evidence": [
+  {
+   "module": "trust_engine",
+   "signal_name": "limited_information",
+   "description": "[engine] Less than 40% of the reliable information was available; the assessment is limited.",
+   "severity": "medium"
+  },
+  {
+   "module": "graph_analysis",
+   "signal_name": "no_reviewer_ids",
+   "description": "[data gap] No reviewer ids were sent, so reviewer networks cannot be checked. Not treated as low or high risk.",
+   "severity": "low"
+  }
+ ],
+ "limitations": [
+  "Module scores come from models validated on synthetic data (seller, listing, reviewer network) or on a small hand-labeled sample (reviews). No end-to-end validation against confirmed real fraud cases exists.",
+  "Module weights are equal by assumption (nothing in our data supports preferring one), scaled by how much data each module had. A sensitivity study of this choice is in docs/notes_trust_engine.md.",
+  "The assessment describes unusual patterns, not proof of fraud or of bad intent.",
+  "Not assessed because data was missing (never treated as low risk): Seller analysis, Review analysis, Reviewer-network analysis."
+ ],
+ "model_version": "trust-engine-1.0 | seller 2.0-deployable | reviews 1.0-daraz-signals | product 1.0-synthetic | graph louvain",
+ "analyzed_at": "2026-12-15T04:11:53.146007Z"
+}

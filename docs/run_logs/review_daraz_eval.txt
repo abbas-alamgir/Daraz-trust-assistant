@@ -1,0 +1,44 @@
+﻿Collection date used for relative dates: 2026-11-08
+
+Data summary
+rows: 308  products: 23
+{'genuine': 160, 'unsure': 108, 'suspicious': 40}
+label        genuine  suspicious  unsure
+language                                
+english          104          35      78
+roman_urdu        53           5      30
+urdu_script        3           0       0
+date kinds: {'exact': 229, 'relative': 47, 'missing': 32}
+
+Evaluating on 200 labeled reviews (40 suspicious, 160 genuine, 22 products)
+
+Results (B, C, D: leave-one-product-out; A: no Daraz training at all)
+                                 roc_auc   auc_ci95  pr_auc  precision  recall     f1  accuracy
+approach                                                                                       
+A. Public model only (transfer)    0.579  0.49-0.68   0.259      0.364   0.100  0.157     0.785
+B. Rule signals only               0.765  0.67-0.86   0.599      0.418   0.575  0.484     0.755
+C. Public model + rule signals     0.755  0.66-0.84   0.590      0.418   0.575  0.484     0.755
+D. TF-IDF + LR trained on Daraz    0.771  0.68-0.85   0.494      0.476   0.500  0.488     0.790
+
+Transfer model (A) by language (AUC shown only if both classes have >= 5 reviews):
+  english      genuine=104 suspicious= 35 AUC=0.595
+  roman_urdu   genuine= 53 suspicious=  5 AUC=0.464
+  urdu_script  genuine=  3 suspicious=  0 AUC=n/a (too few)
+
+Ablation (approach C, ROC-AUC when a signal group is removed):
+  all signals + public model      0.755
+  without similarity              0.722  (change -0.034)
+  without timing                  0.718  (change -0.037)
+  without mismatch                0.791  (change +0.036)
+  without style                   0.656  (change -0.100)
+
+Approach A mistakes: 43. Most confident ones:
+                                                               review_text       label    language       p_A
+54   First they send message that itÆs cancelled as customer is not res...  suspicious     english  0.051693
+121  MashallAh best product munasib qeemat fast delivery high recommend...  suspicious     english  0.071785
+111  parcel received today, amazing quality & same as shown here  trust...  suspicious     english  0.090141
+83   Quality is great I will highly appreciated seller for their great ...  suspicious     english  0.098459
+37           Good product Nicely packed Deliver on time Highly recommended  suspicious     english  0.098481
+74   jaisa dress order kiya tha waisa nahi aya jo order kiya tha wo to ...  suspicious  roman_urdu  0.100564
+
+Saved docs/review_daraz_results.csv, two figures, and data/processed/daraz_reviews_features.csv

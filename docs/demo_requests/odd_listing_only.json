@@ -1,0 +1,110 @@
+{
+  "product": {
+    "name": "Leather bag",
+    "url": "https://demo.test/p/suspicious",
+    "price": 1100,
+    "original_price": 6500,
+    "spec_count": 2,
+    "description": "best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now best product buy now ",
+    "image_urls": [
+      "i0"
+    ],
+    "comparable_prices": [
+      3800,
+      4100,
+      3950,
+      4300,
+      4000,
+      4200,
+      3900,
+      4050
+    ]
+  },
+  "seller": {
+    "name": "Good Shop",
+    "rating": 4.5,
+    "positive_rating_pct": 93,
+    "product_count": 140,
+    "review_count": 4200,
+    "rating_distribution": {
+      "1": 150,
+      "2": 120,
+      "3": 300,
+      "4": 1100,
+      "5": 2530
+    },
+    "account_age_days": 1800
+  },
+  "reviews": [
+    {
+      "rating": 5,
+      "text": "Delivery took four days, the zip works fine and the stitching is solid. Colour matches the photos.",
+      "reviewer_id": "user0"
+    },
+    {
+      "rating": 4,
+      "text": "Size is slightly bigger than I expected but the fabric is nice. Packaging was good.",
+      "reviewer_id": "user1"
+    },
+    {
+      "rating": 3,
+      "text": "Average quality for the price, the strap feels thin. Arrived a day late.",
+      "reviewer_id": "user2"
+    },
+    {
+      "rating": 5,
+      "text": "Bought for my sister, she liked it. Seller answered my questions quickly before I ordered.",
+      "reviewer_id": "user3"
+    },
+    {
+      "rating": 2,
+      "text": "Colour faded after two washes, disappointed. Support offered a partial refund.",
+      "reviewer_id": "user4"
+    },
+    {
+      "rating": 4,
+      "text": "Good for daily office use, fits a 14 inch laptop with a little room to spare.",
+      "reviewer_id": "user5"
+    },
+    {
+      "rating": 5,
+      "text": "The handle is comfortable and the lining is neat. I use it every day on the bus.",
+      "reviewer_id": "user6"
+    },
+    {
+      "rating": 3,
+      "text": "Looks nicer in the pictures; the leather smells a bit strong at first but that fades.",
+      "reviewer_id": "user7"
+    },
+    {
+      "rating": 4,
+      "text": "Ordered on Monday, it arrived Thursday in a sturdy box. Two inside pockets, one is small.",
+      "reviewer_id": "user8"
+    },
+    {
+      "rating": 1,
+      "text": "Strap tore at the stitching after three weeks. Returned it and got my money back.",
+      "reviewer_id": "user9"
+    },
+    {
+      "rating": 5,
+      "text": "Exactly what I wanted for travel, light and roomy. Zipper glides well.",
+      "reviewer_id": "user10"
+    },
+    {
+      "rating": 4,
+      "text": "Decent value. The colour is a deeper brown than the photo but I like it.",
+      "reviewer_id": "user11"
+    },
+    {
+      "rating": 2,
+      "text": "Smaller than I thought from the description. Laptop does not fit, only a tablet.",
+      "reviewer_id": "user12"
+    },
+    {
+      "rating": 5,
+      "text": "Gift for my father, he carries his papers in it. Looks smart and holds its shape.",
+      "reviewer_id": "user13"
+    }
+  ]
+}

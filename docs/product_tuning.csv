@@ -1,0 +1,35 @@
+detector,params,val_pr_auc
+Isolation Forest,"{'max_samples': 64, 'max_features': 0.6}",0.8454
+Isolation Forest,"{'max_samples': 64, 'max_features': 1.0}",0.821
+Isolation Forest,"{'max_samples': 128, 'max_features': 0.6}",0.8566
+Isolation Forest,"{'max_samples': 128, 'max_features': 1.0}",0.8419
+Isolation Forest,"{'max_samples': 256, 'max_features': 0.6}",0.8542
+Isolation Forest,"{'max_samples': 256, 'max_features': 1.0}",0.8412
+Isolation Forest,"{'max_samples': 512, 'max_features': 0.6}",0.8393
+Isolation Forest,"{'max_samples': 512, 'max_features': 1.0}",0.8174
+Isolation Forest,"{'max_samples': 1024, 'max_features': 0.6}",0.8188
+Isolation Forest,"{'max_samples': 1024, 'max_features': 1.0}",0.802
+Local Outlier Factor,{'n_neighbors': 20},0.1342
+Local Outlier Factor,{'n_neighbors': 60},0.1396
+Local Outlier Factor,{'n_neighbors': 150},0.2748
+Local Outlier Factor,{'n_neighbors': 300},0.7321
+Local Outlier Factor,{'n_neighbors': 600},0.8671
+Local Outlier Factor,{'n_neighbors': 1000},0.8681
+One-Class SVM,"{'nu': 0.05, 'gamma': 'scale'}",0.3883
+One-Class SVM,"{'nu': 0.05, 'gamma': 0.05}",0.3786
+One-Class SVM,"{'nu': 0.05, 'gamma': 0.3}",0.4238
+One-Class SVM,"{'nu': 0.1, 'gamma': 'scale'}",0.4701
+One-Class SVM,"{'nu': 0.1, 'gamma': 0.05}",0.4971
+One-Class SVM,"{'nu': 0.1, 'gamma': 0.3}",0.4819
+One-Class SVM,"{'nu': 0.2, 'gamma': 'scale'}",0.6302
+One-Class SVM,"{'nu': 0.2, 'gamma': 0.05}",0.7548
+One-Class SVM,"{'nu': 0.2, 'gamma': 0.3}",0.5721
+Autoencoder,"{'hidden_layer_sizes': (8, 3, 8), 'alpha': 0.0001}",0.3265
+Autoencoder,"{'hidden_layer_sizes': (8, 3, 8), 'alpha': 0.01}",0.3046
+Autoencoder,"{'hidden_layer_sizes': (10, 4, 10), 'alpha': 0.0001}",0.2701
+Autoencoder,"{'hidden_layer_sizes': (10, 4, 10), 'alpha': 0.01}",0.2745
+Autoencoder,"{'hidden_layer_sizes': (12, 5, 12), 'alpha': 0.0001}",0.3138
+Autoencoder,"{'hidden_layer_sizes': (12, 5, 12), 'alpha': 0.01}",0.3139
+Robust Gaussian (Elliptic Envelope),{'support_fraction': 0.8},0.7933
+Robust Gaussian (Elliptic Envelope),{'support_fraction': 0.9},0.8178
+Robust Gaussian (Elliptic Envelope),{'support_fraction': None},0.7065

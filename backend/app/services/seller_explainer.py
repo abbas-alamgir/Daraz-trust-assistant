@@ -60,7 +60,9 @@ def to_evidence_list(expl: dict) -> list:
     """Flatten into dicts compatible with the API Evidence schema (module, signal_name, description, severity)."""
     out = []
     for d in expl["model_derived"]:
-        sev = "high" if abs(d["effect_on_score"]) >= 0.15 else "medium" if abs(d["effect_on_score"]) >= 0.05 else "low"
+        e = d["effect_on_score"]
+        # only factors that RAISE the suspiciousness score count as warning signs; protective factors stay "low"
+        sev = "low" if e <= 0 else "high" if e >= 0.15 else "medium" if e >= 0.05 else "low"
         out.append({"module": "seller_analysis", "signal_name": d["signal_name"],
                     "description": "[model-derived] " + d["description"], "severity": sev})
     for d in expl["observed"]:

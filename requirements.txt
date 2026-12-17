@@ -23,3 +23,5 @@ shap
 lime
 # Sentence embeddings (only for ml/review_embeddings.py; pulls in PyTorch, about 2 GB):
 #   python -m pip install -r requirements-embeddings.txt
+
+tabulate

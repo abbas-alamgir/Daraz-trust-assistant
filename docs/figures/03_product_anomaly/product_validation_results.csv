@@ -1,0 +1,12 @@
+model,roc_auc,pr_auc,precision,recall,f1,fpr,p_at_50,p_at_R
+Majority class,0.5,0.078,0.0,0.0,0.0,0.0,0.06,0.059
+Rule: price below comparables,0.685,0.516,1.0,0.451,0.622,0.0,0.46,0.451
+Rule: robust z-score (two-sided),0.69,0.437,0.647,0.431,0.518,0.02,0.48,0.49
+Rule: IQR fence (low side),0.696,0.473,0.676,0.451,0.541,0.018,0.46,0.451
+Isolation Forest,0.983,0.857,0.804,0.725,0.763,0.015,0.76,0.745
+Local Outlier Factor,0.984,0.868,0.741,0.843,0.789,0.025,0.76,0.765
+One-Class SVM,0.961,0.755,0.589,0.843,0.694,0.05,0.66,0.647
+Autoencoder,0.704,0.326,0.45,0.353,0.396,0.036,0.36,0.353
+Robust Gaussian (Elliptic Envelope),0.981,0.818,0.774,0.804,0.788,0.02,0.78,0.765
+Reference (supervised): Logistic Regression,0.998,0.981,0.979,0.902,0.939,0.002,0.92,0.902
+Reference (supervised): Random Forest,0.998,0.984,0.979,0.922,0.949,0.002,0.94,0.922
